@@ -1,37 +1,68 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-dm-sans);
+  --font-serif: var(--font-instrument-serif);
   --font-mono: var(--font-geist-mono);
-}
+  --animate-marquee-scroll: marquee-scroll var(--marquee-duration, 36s) linear infinite;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  @keyframes marquee-scroll {
+    to {
+      transform: translateX(-50%);
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+a,
+button {
+  transition:
+    color 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 220ms ease,
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+a:hover,
+button:not(:disabled):hover {
+  transform: translateY(-2px);
+}
+
+a:active,
+button:not(:disabled):active {
+  transform: translateY(0) scale(0.98);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+::selection {
+  color: #fff;
+  background: #404040;
 }
 
 .paper-intro {
   --scroll-progress: 0;
 }
 
+.paper-intro [class~="text-white"] {
+  color: #fff;
+}
+
+.paper-intro [class*="text-white/"] {
+  color: rgb(255 255 255 / 75%);
+}
+
+.paper-intro [class*="text-[#d4d4d4]"] {
+  color: #d4d4d4;
+}
+
 .paper-panel {
   position: absolute;
-  z-index: 2;
+  z-index: 4;
   left: 0;
   width: 100%;
   height: 60svh;
@@ -79,6 +110,7 @@ body {
   position: absolute;
   z-index: 3;
   inset: 0;
+  perspective: 1200px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -101,19 +133,53 @@ body {
   text-transform: uppercase;
 }
 
+.scroll-cue::after {
+  display: block;
+  width: 1px;
+  height: 2rem;
+  margin: 0.8rem auto 0;
+  background: linear-gradient(to bottom, rgb(255 255 255 / 55%), transparent);
+  content: "";
+  animation: scroll-cue-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes scroll-cue-pulse {
+  50% {
+    opacity: 0.35;
+    transform: translateY(5px);
+  }
+}
+
 @keyframes paper-enter-top {
-  from { transform: translateY(0); }
-  to { transform: translateY(-19svh); }
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(-19svh);
+  }
 }
 
 @keyframes paper-enter-bottom {
-  from { transform: translateY(0); }
-  to { transform: translateY(19svh); }
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(19svh);
+  }
 }
 
 @keyframes intro-copy-reveal {
-  from { opacity: 0; transform: translateY(14px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(14px) rotateX(-8deg);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) rotateX(0);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -121,6 +187,22 @@ body {
   .intro-copy-inner {
     animation-duration: 1ms;
     animation-delay: 0ms;
+  }
+
+  .scroll-cue::after {
+    animation: none;
+  }
+
+  a,
+  button {
+    transition: none;
+  }
+
+  a:hover,
+  a:active,
+  button:not(:disabled):hover,
+  button:not(:disabled):active {
+    transform: none;
   }
 
   .paper-panel--top,
