@@ -21,7 +21,7 @@ export default function Home() {
         className="sticky top-0"
         logo={
           <Link href="/" className="text-white">
-            Abhishek Pasi
+            Pasi Abhishek
           </Link>
         }
         items={[

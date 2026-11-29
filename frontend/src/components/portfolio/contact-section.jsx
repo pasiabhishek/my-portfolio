@@ -57,7 +57,7 @@ export default function ContactSection() {
           </DepthSurface>
         ))}
       </nav>
-      <p className="mt-16 text-xs text-neutral-500">Abhishek Pasi · Mumbai</p>
+      <p className="mt-16 text-xs text-neutral-500">Pasi Abhishek · Mumbai</p>
     </footer>
   );
 }

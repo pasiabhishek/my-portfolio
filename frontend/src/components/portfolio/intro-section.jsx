@@ -63,7 +63,7 @@ export default function IntroSection() {
                 Portfolio
               </p>
               <h1 className="font-serif text-6xl leading-none font-normal tracking-[-0.035em] sm:text-8xl md:text-9xl">
-                Abhishek Pasi
+                Pasi Abhishek
               </h1>
               <p className="mt-5 text-sm text-white/75 sm:text-lg">
                 Software Engineer <span aria-hidden="true">|</span> Web Developer{" "}

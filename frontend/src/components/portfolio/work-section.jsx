@@ -8,7 +8,7 @@ const projects = [
     title: "Adda",
     excerpt:
       "A creator-focused social platform project. Development status and feature availability are not specified.",
-    author: "Abhishek Pasi",
+    author: "Pasi Abhishek",
     href: "https://github.com/pasiabhishek/adda",
   },
   {
@@ -17,7 +17,7 @@ const projects = [
     title: "ArtistHood",
     excerpt:
       "A creative discovery project with booking and social features. Development status and feature availability are not specified.",
-    author: "Abhishek Pasi",
+    author: "Pasi Abhishek",
     href: "https://github.com/pasiabhishek/ArtistHood",
   },
 ];

@@ -21,8 +21,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "Abhishek Pasi | Portfolio",
-  description: "Portfolio of Abhishek Pasi, also known as Master Aazam.",
+  title: "Pasi Abhishek | Portfolio",
+  description: "Portfolio of Pasi Abhishek, also known as Master Aazam.",
 };
 
 export default function RootLayout({ children }) {

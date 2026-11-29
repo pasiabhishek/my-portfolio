@@ -12,10 +12,11 @@ export default function AboutSection() {
                 Technology, shaped by story.
               </h2>
               <p className="mt-7 max-w-2xl leading-8 text-neutral-600">
-                I work across software development and creative storytelling,
-                bringing together technology, digital experiences, music, poetry,
-                and film. I enjoy building responsive, user-friendly websites and
-                creating work that connects technology with media.
+                I’m Pasi Abhishek, though most people know me as Master Aazam. I work
+                across software development and creative storytelling, bringing
+                together technology, digital experiences, music, poetry, and film.
+                I enjoy building responsive, user-friendly websites and creating
+                work that connects technology with media.
               </p>
               <p className="mt-5 max-w-2xl leading-8 text-neutral-600">
                 I’m pursuing a B.Sc. in Information Technology at Ramniranjan
@@ -25,7 +26,7 @@ export default function AboutSection() {
             </div>
           </DepthSurface>
           <ProfileCard
-            name="Abhishek Pasi"
+            name="Pasi Abhishek"
             role="Software Engineer · Full-Stack Developer · Author"
             handle="masteraazam"
             bio="Bringing software development and creative storytelling together."
