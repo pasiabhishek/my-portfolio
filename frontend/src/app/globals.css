@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.paper-intro {
+  --scroll-progress: 0;
+}
+
+.paper-panel {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  width: 100%;
+  height: 60svh;
+  will-change: transform;
+}
+
+.paper-panel--top {
+  top: 0;
+  transform: translateY(calc(var(--scroll-progress) * -75svh));
+}
+
+.paper-panel--bottom {
+  bottom: 0;
+  transform: translateY(calc(var(--scroll-progress) * 75svh));
+}
+
+.paper-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.paper-art--flipped {
+  transform: rotate(180deg);
+}
+
+.paper-enter {
+  width: 100%;
+  height: 100%;
+  animation-duration: 1.25s;
+  animation-timing-function: cubic-bezier(0.2, 0.75, 0.25, 1);
+  animation-delay: 0.15s;
+  animation-fill-mode: both;
+}
+
+.paper-enter--top {
+  animation-name: paper-enter-top;
+}
+
+.paper-enter--bottom {
+  animation-name: paper-enter-bottom;
+}
+
+.intro-copy {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  text-align: center;
+  transition: opacity 150ms linear;
+}
+
+.intro-copy-inner {
+  animation: intro-copy-reveal 0.8s 0.65s both;
+}
+
+.scroll-cue {
+  position: absolute;
+  bottom: 2rem;
+  color: rgb(255 255 255 / 55%);
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+@keyframes paper-enter-top {
+  from { transform: translateY(0); }
+  to { transform: translateY(-19svh); }
+}
+
+@keyframes paper-enter-bottom {
+  from { transform: translateY(0); }
+  to { transform: translateY(19svh); }
+}
+
+@keyframes intro-copy-reveal {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paper-enter,
+  .intro-copy-inner {
+    animation-duration: 1ms;
+    animation-delay: 0ms;
+  }
+
+  .paper-panel--top,
+  .paper-panel--bottom,
+  .intro-copy {
+    transition: none;
+  }
+}
