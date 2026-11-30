@@ -2,7 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import profileImage from "@/assets/images/profileImage.jpg";
 import { ScrollProgress, ScrollReveal } from "@/components/depth";
-import PageNavigation from "@/components/portfolio/page-navigation";
+import SiteFooter from "@/components/portfolio/site-footer";
+import SiteNavbar from "@/components/portfolio/site-navbar";
 import { skillTags } from "@/components/portfolio/skills-data";
 import { siteName, siteUrl } from "@/lib/site-config";
 
@@ -111,7 +112,7 @@ export default function AboutMePage() {
   return (
     <>
       <ScrollProgress />
-      <PageNavigation />
+      <SiteNavbar />
 
       <main className="min-h-screen bg-neutral-100 bg-[image:radial-gradient(rgb(0_0_0_/_3%)_0.55px,transparent_0.75px),linear-gradient(135deg,rgb(255_255_255_/_70%),transparent_46%,rgb(0_0_0_/_2%))] bg-[length:8px_8px,100%_100%] text-neutral-950 [color-scheme:light]">
         <script
@@ -124,7 +125,7 @@ export default function AboutMePage() {
           <ScrollReveal>
             <section
               aria-labelledby="about-title"
-              className="grid gap-12 py-16 sm:py-24 md:grid-cols-[minmax(0,1.15fr)_minmax(250px,0.65fr)] md:items-center md:gap-16"
+              className="grid gap-12 pt-6 pb-16 sm:pt-12 sm:pb-24 md:grid-cols-[minmax(0,1.15fr)_minmax(250px,0.65fr)] md:items-center md:gap-16"
             >
               <div>
                 <p className="mb-6 text-[0.68rem] font-semibold tracking-[0.2em] text-neutral-500 uppercase">
@@ -441,7 +442,10 @@ export default function AboutMePage() {
           </ScrollReveal>
 
           <ScrollReveal delay={0.04}>
-            <footer className="border-t border-black/15 py-16 sm:py-24">
+            <section
+              aria-label="Closing thoughts"
+              className="border-t border-black/15 py-16 sm:py-24"
+            >
               <p className="max-w-4xl font-serif text-3xl leading-tight font-normal tracking-[-0.03em] text-neutral-900 sm:text-5xl">
                 I’m still learning, still building, and still finding new ways to
                 tell a story. Some of those stories take shape in code. Others
@@ -460,10 +464,11 @@ export default function AboutMePage() {
                   <span aria-hidden="true">↗</span>
                 </Link>
               </div>
-            </footer>
+            </section>
           </ScrollReveal>
         </article>
       </main>
+      <SiteFooter />
     </>
   );
 }

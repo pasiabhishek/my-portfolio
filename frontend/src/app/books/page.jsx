@@ -1,6 +1,7 @@
 import Image from "next/image";
-import PageNavigation from "@/components/portfolio/page-navigation";
 import { ScrollProgress, ScrollReveal } from "@/components/depth";
+import SiteFooter from "@/components/portfolio/site-footer";
+import SiteNavbar from "@/components/portfolio/site-navbar";
 import { siteName, siteUrl } from "@/lib/site-config";
 
 const booksUrl = `${siteUrl}/books`;
@@ -69,7 +70,7 @@ export default function BooksPage() {
   return (
     <main className="min-h-screen bg-neutral-100 bg-[image:radial-gradient(rgb(0_0_0_/_3%)_0.55px,transparent_0.75px),linear-gradient(135deg,rgb(255_255_255_/_70%),transparent_46%,rgb(0_0_0_/_2%))] bg-[length:8px_8px,100%_100%] text-neutral-950 [color-scheme:light]">
       <ScrollProgress />
-      <PageNavigation />
+      <SiteNavbar />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -137,6 +138,7 @@ export default function BooksPage() {
           ))}
         </section>
       </div>
+      <SiteFooter />
     </main>
   );
 }

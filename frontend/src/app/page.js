@@ -1,21 +1,16 @@
-import Link from "next/link";
 import AboutSection from "@/components/portfolio/about-section";
-import ContactSection from "@/components/portfolio/contact-section";
 import EducationSection from "@/components/portfolio/education-section";
 import ExperienceSection from "@/components/portfolio/experience-section";
 import IntroSection from "@/components/portfolio/intro-section";
+import SiteFooter from "@/components/portfolio/site-footer";
+import SiteNavbar from "@/components/portfolio/site-navbar";
 import SkillsSection from "@/components/portfolio/skills-section";
 import { skillTags } from "@/components/portfolio/skills-data";
 import TestimonialsSection from "@/components/portfolio/testimonials-section";
 import WorkSection from "@/components/portfolio/work-section";
 import profileImage from "@/assets/images/profileImage.jpg";
 import { siteName, siteUrl } from "@/lib/site-config";
-import {
-  AnimatedNavbar,
-  ScrollProgress,
-  ScrollReveal,
-} from "@/components/depth";
-import { pageNavigationItems } from "@/lib/site-navigation";
+import { ScrollProgress, ScrollReveal } from "@/components/depth";
 
 const profileId = `${siteUrl}/#person`;
 const websiteId = `${siteUrl}/#website`;
@@ -86,17 +81,9 @@ export default function Home() {
         }}
       />
       <ScrollProgress />
-      <AnimatedNavbar
-        className="sticky top-0"
-        logo={
-          <Link href="/" className="text-white">
-            Pasi Abhishek
-          </Link>
-        }
-        items={pageNavigationItems}
-      />
+      <SiteNavbar />
       <IntroSection />
-      <div className="w-screen min-h-screen bg-neutral-100 bg-[image:radial-gradient(rgb(0_0_0_/_3%)_0.55px,transparent_0.75px),linear-gradient(135deg,rgb(255_255_255_/_70%),transparent_46%,rgb(0_0_0_/_2%))] bg-[length:8px_8px,100%_100%] text-neutral-950 [color-scheme:light]">
+      <div className="w-full min-h-screen bg-neutral-100 bg-[image:radial-gradient(rgb(0_0_0_/_3%)_0.55px,transparent_0.75px),linear-gradient(135deg,rgb(255_255_255_/_70%),transparent_46%,rgb(0_0_0_/_2%))] bg-[length:8px_8px,100%_100%] text-neutral-950 [color-scheme:light]">
         <div className="mx-auto max-w-6xl px-6 sm:px-10">
           <ScrollReveal>
             <AboutSection />
@@ -116,10 +103,10 @@ export default function Home() {
           <ScrollReveal delay={0.04}>
             <TestimonialsSection />
           </ScrollReveal>
-          <ScrollReveal delay={0.04}>
-            <ContactSection />
-          </ScrollReveal>
         </div>
+        <ScrollReveal delay={0.04}>
+          <SiteFooter />
+        </ScrollReveal>
       </div>
     </main>
   );

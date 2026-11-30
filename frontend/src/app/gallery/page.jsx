@@ -1,8 +1,6 @@
 import Image from "next/image";
-import Link from "next/link";
-import { Suspense } from "react";
-import CurrentYear from "@/components/current-year";
-import PageNavigation from "@/components/portfolio/page-navigation";
+import SiteFooter from "@/components/portfolio/site-footer";
+import SiteNavbar from "@/components/portfolio/site-navbar";
 import { siteName, siteUrl } from "@/lib/site-config";
 
 const galleryUrl = `${siteUrl}/gallery`;
@@ -212,7 +210,7 @@ export default function GalleryPage() {
           __html: JSON.stringify(galleryStructuredData).replace(/</g, "\\u003c"),
         }}
       />
-      <PageNavigation />
+      <SiteNavbar />
 
       <div className="mx-auto max-w-6xl px-6 sm:px-10">
         <section aria-labelledby="gallery-title" className="py-16 sm:py-24">
@@ -256,89 +254,7 @@ export default function GalleryPage() {
         </section>
       </div>
 
-      <footer className="bg-[#050505] text-white">
-        <div className="mx-auto grid max-w-6xl gap-10 px-6 py-12 sm:px-10 md:grid-cols-[1.3fr_1fr_1fr] md:py-16">
-          <div>
-            <Link href="/" className="font-serif text-2xl">
-              Pasi Abhishek
-            </Link>
-            <p className="mt-3 max-w-sm text-sm leading-6 text-white/60">
-              Software, stories, and creative work by Pasi Abhishek, also known
-              as Master Aazam.
-            </p>
-          </div>
-
-          <nav aria-label="Footer navigation">
-            <h2 className="text-xs font-semibold tracking-[0.16em] text-white/45 uppercase">
-              Explore
-            </h2>
-            <ul className="mt-4 space-y-3 text-sm text-white/75">
-              <li>
-                <Link href="/" className="hover:text-white">Home</Link>
-              </li>
-              <li>
-                <Link href="/about/me" className="hover:text-white">About</Link>
-              </li>
-              <li>
-                <Link href="/gallery" className="hover:text-white">Gallery</Link>
-              </li>
-              <li>
-                <Link href="/books" className="hover:text-white">Books</Link>
-              </li>
-              <li>
-                <Link href="/projects" className="hover:text-white">Projects</Link>
-              </li>
-            </ul>
-          </nav>
-
-          <div>
-            <h2 className="text-xs font-semibold tracking-[0.16em] text-white/45 uppercase">
-              Connect
-            </h2>
-            <ul className="mt-4 space-y-3 text-sm text-white/75">
-              <li>
-                <a href="mailto:pasiabhishek.aazam@gmail.com" className="hover:text-white">
-                  Email
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://www.linkedin.com/in/pasi-abhishek/"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="hover:text-white"
-                >
-                  LinkedIn
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://www.instagram.com/masteraazam/"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="hover:text-white"
-                >
-                  Instagram
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://github.com/pasiabhishek"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="hover:text-white"
-                >
-                  GitHub
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          <p className="border-t border-white/15 pt-5 text-xs text-white/45 md:col-span-3">
-            © <Suspense fallback=""><CurrentYear /></Suspense> Pasi Abhishek · Mumbai, India
-          </p>
-        </div>
-      </footer>
+      <SiteFooter />
     </main>
   );
 }

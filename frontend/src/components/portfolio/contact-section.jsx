@@ -10,7 +10,7 @@ const socialLinks = [
 
 export default function ContactSection() {
   return (
-    <footer
+    <section
       id="contact"
       className="scroll-mt-12 border-t border-black/10 py-16 sm:py-20"
     >
@@ -58,6 +58,6 @@ export default function ContactSection() {
         ))}
       </nav>
       <p className="mt-16 text-xs text-neutral-500">Pasi Abhishek · Mumbai</p>
-    </footer>
+    </section>
   );
 }
