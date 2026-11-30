@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { pageNavigationItems } from "@/lib/site-navigation";
@@ -8,13 +8,19 @@ import { pageNavigationItems } from "@/lib/site-navigation";
 export default function SiteNavbar() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
-  const [isVisible, setIsVisible] = useState(false);
+  const [isVisible, setIsVisible] = useState(pathname !== "/");
+  const menuButtonRef = useRef(null);
 
   useEffect(() => {
-    const updateVisibility = () =>
-      setIsVisible(window.scrollY >= window.innerHeight);
+    const updateVisibility = () => {
+      setIsVisible(pathname !== "/" || window.scrollY >= window.innerHeight);
+      if (window.innerWidth >= 1024) setMenuOpen(false);
+    };
     const closeOnEscape = (event) => {
-      if (event.key === "Escape") setMenuOpen(false);
+      if (event.key === "Escape" && menuOpen) {
+        setMenuOpen(false);
+        menuButtonRef.current?.focus();
+      }
     };
 
     updateVisibility();
@@ -26,7 +32,7 @@ export default function SiteNavbar() {
       window.removeEventListener("resize", updateVisibility);
       window.removeEventListener("keydown", closeOnEscape);
     };
-  }, [pathname]);
+  }, [menuOpen, pathname]);
 
   const isActive = (href) =>
     pathname === href || pathname.startsWith(`${href}/`);
@@ -71,12 +77,10 @@ export default function SiteNavbar() {
                   active ? "text-white" : "text-white/60"
                 }`}
               >
-                {active && (
-                  <span
-                    aria-hidden="true"
-                    className="absolute inset-0 rounded-full bg-white/[0.1]"
-                  />
-                )}
+                <span
+                  aria-hidden="true"
+                  className={`absolute inset-0 rounded-full bg-white/[0.1] transition-opacity duration-200 ${active ? "opacity-100" : "opacity-0"}`}
+                />
                 <span className="relative">{label}</span>
               </Link>
             );
@@ -86,7 +90,7 @@ export default function SiteNavbar() {
         <div className="flex shrink-0 items-center gap-2">
           <a
             href="mailto:pasiabhishek.aazam@gmail.com"
-            className="inline-flex min-h-10 items-center rounded-full bg-white px-3.5 text-xs font-semibold text-black transition hover:bg-neutral-200 sm:px-4 sm:text-sm"
+            className="inline-flex min-h-11 items-center rounded-full bg-white px-3.5 text-xs font-semibold text-black transition hover:bg-neutral-200 sm:px-4 sm:text-sm"
           >
             Get in touch
           </a>
@@ -95,8 +99,9 @@ export default function SiteNavbar() {
             aria-expanded={menuOpen}
             aria-controls="mobile-primary-navigation"
             aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+            ref={menuButtonRef}
             onClick={() => setMenuOpen((open) => !open)}
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white transition hover:bg-white/10 lg:hidden"
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white transition hover:bg-white/10 lg:hidden"
           >
             <span className="sr-only">Menu</span>
             <span className="flex w-4 flex-col gap-[5px]" aria-hidden="true">
@@ -119,8 +124,10 @@ export default function SiteNavbar() {
           aria-label="Mobile primary navigation"
           aria-hidden={!menuOpen}
           inert={!menuOpen}
-          className={`absolute top-[calc(100%+0.5rem)] right-0 left-0 rounded-2xl border border-white/10 bg-[#101010]/95 p-3 shadow-[0_12px_45px_rgb(0_0_0_/_35%)] backdrop-blur-2xl lg:hidden ${
-            menuOpen ? "block" : "hidden"
+          className={`absolute top-[calc(100%+0.5rem)] right-0 left-0 rounded-2xl border border-white/10 bg-[#101010]/95 p-3 shadow-[0_12px_45px_rgb(0_0_0_/_35%)] backdrop-blur-2xl transition-[opacity,transform,visibility] duration-200 ease-out motion-reduce:transition-none lg:hidden ${
+            menuOpen
+              ? "visible translate-y-0 opacity-100"
+              : "invisible pointer-events-none -translate-y-2 opacity-0"
           }`}
         >
           {pageNavigationItems.map(({ label, href }) => {

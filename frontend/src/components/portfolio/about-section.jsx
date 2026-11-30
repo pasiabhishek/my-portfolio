@@ -27,10 +27,10 @@ export default function AboutSection() {
               </p>
               <Link
                 href="/about"
-                className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-neutral-800 underline decoration-black/30 underline-offset-4 hover:decoration-black"
+                className="group mt-7 inline-flex items-center gap-2 text-sm font-semibold text-neutral-800 underline decoration-black/30 underline-offset-4 hover:decoration-black"
               >
                 Read more about me
-                <span aria-hidden="true">↗</span>
+                <span aria-hidden="true" className="link-arrow">↗</span>
               </Link>
             </div>
           </DepthSurface>

@@ -73,7 +73,7 @@ const structuredData = {
 
 export default function Home() {
   return (
-    <main className="bg-[#050505] text-[#111111]">
+    <main id="main-content" tabIndex="-1" className="bg-[#050505] text-[#111111]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

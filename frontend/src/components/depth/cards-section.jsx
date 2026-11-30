@@ -23,12 +23,12 @@ export function CardsSection({ items = [] }) {
             )}
             {href && (
               <a
-                className="mt-auto inline-flex self-start pt-5 text-sm text-neutral-800 underline-offset-4 hover:underline"
+                className="group link-underline mt-auto inline-flex self-start pt-5 text-sm text-neutral-800"
                 href={href}
                 target="_blank"
                 rel="noreferrer"
               >
-                View project ↗
+                View project <span aria-hidden="true" className="ml-1 link-arrow">↗</span>
               </a>
             )}
           </RevealCard>

@@ -23,7 +23,7 @@ export function Accordion3D({ items = [], defaultOpen = [] }) {
             <article className="overflow-hidden rounded-xl border border-black/10 bg-[linear-gradient(145deg,#ffffff,#f0f0f0)] shadow-[0_12px_30px_rgb(0_0_0_/_7%)]">
               <button
                 type="button"
-                className="flex w-full items-center justify-between gap-5 px-5 py-4 text-left"
+                className="group flex w-full items-center justify-between gap-5 px-5 py-4 text-left transition-colors hover:bg-black/[0.025] focus-visible:bg-black/[0.025]"
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => toggleItem(item.id)}
@@ -38,7 +38,7 @@ export function Accordion3D({ items = [], defaultOpen = [] }) {
                     duration: shouldReduceMotion ? 0 : 0.25,
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  className="grid size-8 shrink-0 place-items-center rounded-full border border-black/10 text-xl leading-none text-neutral-600"
+                  className="grid size-8 shrink-0 place-items-center rounded-full border border-black/10 text-xl leading-none text-neutral-600 transition-colors group-hover:border-black/20"
                 >
                   +
                 </motion.span>

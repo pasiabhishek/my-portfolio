@@ -36,7 +36,7 @@ export default function ContactSection() {
             "React",
             "Tailwind",
             ...skillTags,
-            { label: "Docs", href: "/components" },
+            { label: "Projects", href: "/projects" },
           ]}
         />
       </div>
@@ -50,9 +50,9 @@ export default function ContactSection() {
               href={href}
               target="_blank"
               rel="noreferrer"
-              className="hover:text-black"
+              className="group hover:text-black"
             >
-              {label} ↗
+              {label} <span aria-hidden="true" className="link-arrow">↗</span>
             </a>
           </DepthSurface>
         ))}

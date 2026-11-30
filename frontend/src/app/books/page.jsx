@@ -68,7 +68,7 @@ export const metadata = {
 
 export default function BooksPage() {
   return (
-    <main className="min-h-screen bg-neutral-100 bg-[image:radial-gradient(rgb(0_0_0_/_3%)_0.55px,transparent_0.75px),linear-gradient(135deg,rgb(255_255_255_/_70%),transparent_46%,rgb(0_0_0_/_2%))] bg-[length:8px_8px,100%_100%] text-neutral-950 [color-scheme:light]">
+    <main id="main-content" tabIndex="-1" className="min-h-screen bg-neutral-100 bg-[image:radial-gradient(rgb(0_0_0_/_3%)_0.55px,transparent_0.75px),linear-gradient(135deg,rgb(255_255_255_/_70%),transparent_46%,rgb(0_0_0_/_2%))] bg-[length:8px_8px,100%_100%] text-neutral-950 [color-scheme:light]">
       <ScrollProgress />
       <SiteNavbar />
       <script
@@ -107,7 +107,7 @@ export default function BooksPage() {
             <ScrollReveal key={book.title} delay={index * 0.04}>
               <article className="grid gap-6 sm:grid-cols-[minmax(120px,0.65fr)_1fr] sm:items-center">
                 <div
-                  className="relative mx-auto aspect-[3/4] w-full max-w-56 overflow-hidden border border-black/10 shadow-[10px_16px_30px_rgb(0_0_0_/_14%)]"
+                  className="group relative mx-auto aspect-[3/4] w-full max-w-56 overflow-hidden border border-black/10 shadow-[10px_16px_30px_rgb(0_0_0_/_14%)]"
                   style={{ backgroundColor: book.color }}
                 >
                   <Image
@@ -116,7 +116,7 @@ export default function BooksPage() {
                     fill
                     priority={index === 0}
                     sizes="(max-width: 640px) 55vw, 180px"
-                    className="object-cover"
+                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.025] motion-reduce:transform-none motion-reduce:transition-none"
                   />
                 </div>
                 <div>

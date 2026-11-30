@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { ScrollProgress, ScrollReveal } from "@/components/depth";
 import SiteFooter from "@/components/portfolio/site-footer";
 import SiteNavbar from "@/components/portfolio/site-navbar";
 import { siteName, siteUrl } from "@/lib/site-config";
@@ -203,7 +204,8 @@ const galleryStructuredData = {
 
 export default function GalleryPage() {
   return (
-    <main className="min-h-screen bg-neutral-100 bg-[image:radial-gradient(rgb(0_0_0_/_3%)_0.55px,transparent_0.75px),linear-gradient(135deg,rgb(255_255_255_/_70%),transparent_46%,rgb(0_0_0_/_2%))] bg-[length:8px_8px,100%_100%] text-neutral-950 [color-scheme:light]">
+    <main id="main-content" tabIndex="-1" className="min-h-screen bg-neutral-100 bg-[image:radial-gradient(rgb(0_0_0_/_3%)_0.55px,transparent_0.75px),linear-gradient(135deg,rgb(255_255_255_/_70%),transparent_46%,rgb(0_0_0_/_2%))] bg-[length:8px_8px,100%_100%] text-neutral-950 [color-scheme:light]">
+      <ScrollProgress />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -213,43 +215,48 @@ export default function GalleryPage() {
       <SiteNavbar />
 
       <div className="mx-auto max-w-6xl px-6 sm:px-10">
-        <section aria-labelledby="gallery-title" className="py-16 sm:py-24">
-          <p className="mb-6 text-[0.68rem] font-semibold tracking-[0.2em] text-neutral-500 uppercase">
-            Pasi Abhishek · Master Aazam
-          </p>
-          <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
-            <h1
-              id="gallery-title"
-              className="font-serif text-6xl leading-[0.95] font-normal tracking-[-0.045em] sm:text-8xl"
-            >
-              The gallery.
-            </h1>
-            <p className="max-w-md leading-7 text-neutral-600">
-              A collection of portraits, performances, conversations, and
-              moments with the people who make creative spaces feel alive.
+        <ScrollReveal>
+          <section aria-labelledby="gallery-title" className="py-16 sm:py-24">
+            <p className="mb-6 text-[0.68rem] font-semibold tracking-[0.2em] text-neutral-500 uppercase">
+              Pasi Abhishek · Master Aazam
             </p>
-          </div>
-        </section>
+            <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+              <h1
+                id="gallery-title"
+                className="font-serif text-6xl leading-[0.95] font-normal tracking-[-0.045em] sm:text-8xl"
+              >
+                The gallery.
+              </h1>
+              <p className="max-w-md leading-7 text-neutral-600">
+                A collection of portraits, performances, conversations, and
+                moments with the people who make creative spaces feel alive.
+              </p>
+            </div>
+          </section>
+        </ScrollReveal>
 
         <section
           aria-label="Photo gallery"
           className="columns-2 gap-4 pb-16 sm:gap-5 sm:pb-24 md:columns-3 lg:columns-4"
         >
           {photos.map((photo, index) => (
-            <figure
+            <ScrollReveal
               key={photo.src}
-              className="group mb-4 break-inside-avoid overflow-hidden rounded-sm border border-black/10 bg-white shadow-sm transition-shadow duration-300 hover:shadow-md sm:mb-5"
+              delay={index % 4 * 0.035}
+              className="mb-4 break-inside-avoid sm:mb-5"
             >
-              <Image
-                src={photo.src}
-                alt={photo.alt}
-                width={photo.width}
-                height={photo.height}
-                priority={index < 3}
-                sizes="(max-width: 640px) 46vw, (max-width: 1024px) 30vw, 360px"
-                className="block h-auto w-full transition duration-500 ease-out group-hover:scale-[1.015]"
-              />
-            </figure>
+              <figure className="group overflow-hidden rounded-sm border border-black/10 bg-white shadow-sm transition-shadow duration-300 hover:shadow-md">
+                <Image
+                  src={photo.src}
+                  alt={photo.alt}
+                  width={photo.width}
+                  height={photo.height}
+                  priority={index < 3}
+                  sizes="(max-width: 640px) 46vw, (max-width: 1024px) 30vw, 360px"
+                  className="block h-auto w-full transition-transform duration-500 ease-out group-hover:scale-[1.015] motion-reduce:transform-none motion-reduce:transition-none"
+                />
+              </figure>
+            </ScrollReveal>
           ))}
         </section>
       </div>

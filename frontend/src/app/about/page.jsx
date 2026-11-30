@@ -114,7 +114,7 @@ export default function AboutMePage() {
       <ScrollProgress />
       <SiteNavbar />
 
-      <main className="min-h-screen bg-neutral-100 bg-[image:radial-gradient(rgb(0_0_0_/_3%)_0.55px,transparent_0.75px),linear-gradient(135deg,rgb(255_255_255_/_70%),transparent_46%,rgb(0_0_0_/_2%))] bg-[length:8px_8px,100%_100%] text-neutral-950 [color-scheme:light]">
+      <main id="main-content" tabIndex="-1" className="min-h-screen bg-neutral-100 bg-[image:radial-gradient(rgb(0_0_0_/_3%)_0.55px,transparent_0.75px),linear-gradient(135deg,rgb(255_255_255_/_70%),transparent_46%,rgb(0_0_0_/_2%))] bg-[length:8px_8px,100%_100%] text-neutral-950 [color-scheme:light]">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -187,7 +187,7 @@ export default function AboutMePage() {
               <a
                 key={href}
                 href={href}
-                className="shrink-0 transition-colors hover:text-neutral-950"
+                className="link-underline shrink-0 transition-colors hover:text-neutral-950"
               >
                 {label}
               </a>
@@ -354,10 +354,10 @@ export default function AboutMePage() {
               </div>
               <Link
                 href="/books"
-                className="mt-10 inline-flex items-center gap-2 text-sm font-semibold text-neutral-800 underline decoration-black/30 underline-offset-4 hover:decoration-black"
+                className="group mt-10 inline-flex items-center gap-2 text-sm font-semibold text-neutral-800 underline decoration-black/30 underline-offset-4 hover:decoration-black"
               >
                 Explore the books
-                <span aria-hidden="true">↗</span>
+                <span aria-hidden="true" className="link-arrow">↗</span>
               </Link>
             </section>
           </ScrollReveal>
@@ -402,10 +402,10 @@ export default function AboutMePage() {
                   </blockquote>
                   <Link
                     href="/projects"
-                    className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-neutral-800 underline decoration-black/30 underline-offset-4 hover:decoration-black"
+                    className="group mt-8 inline-flex items-center gap-2 text-sm font-semibold text-neutral-800 underline decoration-black/30 underline-offset-4 hover:decoration-black"
                   >
                     Explore selected projects
-                    <span aria-hidden="true">↗</span>
+                    <span aria-hidden="true" className="link-arrow">↗</span>
                   </Link>
                 </div>
               </div>
@@ -458,10 +458,10 @@ export default function AboutMePage() {
                 </p>
                 <Link
                   href="mailto:pasiabhishek.aazam@gmail.com"
-                  className="inline-flex min-h-11 items-center gap-2 border-b border-black pb-1 text-sm font-semibold text-neutral-900"
+                  className="group inline-flex min-h-11 items-center gap-2 border-b border-black pb-1 text-sm font-semibold text-neutral-900"
                 >
                   Get in touch
-                  <span aria-hidden="true">↗</span>
+                  <span aria-hidden="true" className="link-arrow">↗</span>
                 </Link>
               </div>
             </section>

@@ -113,6 +113,9 @@ export default function RootLayout({ children }) {
       className="h-full font-sans antialiased"
     >
       <body className="min-h-full flex flex-col">
+        <a className="skip-link" href="#main-content">
+          Skip to content
+        </a>
         <CursorDrawEffect />
         <LenisProvider>{children}</LenisProvider>
       </body>

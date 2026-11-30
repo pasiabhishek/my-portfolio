@@ -29,7 +29,7 @@ export default function WorkSection() {
             Books
           </span>
           <span className="mt-3 inline-flex items-center gap-2 text-sm text-neutral-600 group-hover:text-neutral-950">
-            Discover the books <span aria-hidden="true">↗</span>
+            Discover the books <span aria-hidden="true" className="link-arrow">↗</span>
           </span>
         </Link>
         <Link
@@ -43,7 +43,7 @@ export default function WorkSection() {
             Projects
           </span>
           <span className="mt-3 inline-flex items-center gap-2 text-sm text-neutral-600 group-hover:text-neutral-950">
-            Explore selected work <span aria-hidden="true">↗</span>
+            Explore selected work <span aria-hidden="true" className="link-arrow">↗</span>
           </span>
         </Link>
       </div>

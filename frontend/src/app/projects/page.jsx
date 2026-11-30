@@ -12,7 +12,6 @@ const projects = [
     excerpt:
       "A creator-focused social platform project. Development status and feature availability are not specified.",
     author: "Pasi Abhishek",
-    href: "https://github.com/pasiabhishek/adda",
   },
   {
     id: "artisthood",
@@ -67,7 +66,7 @@ export const metadata = {
 
 export default function ProjectsPage() {
   return (
-    <main className="min-h-screen bg-neutral-100 bg-[image:radial-gradient(rgb(0_0_0_/_3%)_0.55px,transparent_0.75px),linear-gradient(135deg,rgb(255_255_255_/_70%),transparent_46%,rgb(0_0_0_/_2%))] bg-[length:8px_8px,100%_100%] text-neutral-950 [color-scheme:light]">
+    <main id="main-content" tabIndex="-1" className="min-h-screen bg-neutral-100 bg-[image:radial-gradient(rgb(0_0_0_/_3%)_0.55px,transparent_0.75px),linear-gradient(135deg,rgb(255_255_255_/_70%),transparent_46%,rgb(0_0_0_/_2%))] bg-[length:8px_8px,100%_100%] text-neutral-950 [color-scheme:light]">
       <ScrollProgress />
       <SiteNavbar />
       <script
@@ -103,6 +102,15 @@ export default function ProjectsPage() {
             className="border-t border-black/15 py-8 sm:py-12"
           >
             <CardsSection items={projects} />
+            <a
+              href="https://github.com/pasiabhishek"
+              target="_blank"
+              rel="noreferrer"
+              className="group link-underline mt-8 inline-flex items-center gap-2 text-sm font-semibold text-neutral-800"
+            >
+              Find more work on GitHub
+              <span aria-hidden="true" className="link-arrow">↗</span>
+            </a>
           </section>
         </ScrollReveal>
       </div>
