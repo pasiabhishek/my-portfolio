@@ -69,7 +69,7 @@ export function SocialCard() {
         }}
       >
         <span>Creative technology & storytelling</span>
-        <span>pasiabhishek.in</span>
+        <span>pasiabhishek.vercel.app</span>
       </div>
     </div>
   );
