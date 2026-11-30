@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { DepthSurface } from "./depth-surface";
 import { ScrollReveal } from "./scroll-reveal";
 
@@ -19,7 +20,7 @@ export function Bookshelf3D({ books = [] }) {
           aria-hidden="true"
           className="absolute right-0 bottom-3 left-0 h-2 rounded-sm bg-neutral-500"
         />
-        {books.map(({ title, color, subtitle }) => (
+        {books.map(({ title, color, cover, subtitle }) => (
           <div
             key={title}
             role="listitem"
@@ -35,6 +36,15 @@ export function Bookshelf3D({ books = [] }) {
                   transformStyle: "preserve-3d",
                 }}
               >
+                {cover && (
+                  <Image
+                    src={cover}
+                    alt=""
+                    fill
+                    sizes="(min-width: 640px) 144px, calc(50vw - 32px)"
+                    className="object-cover"
+                  />
+                )}
                 <span
                   aria-hidden="true"
                   className="absolute inset-y-0 left-0 w-3 bg-black/20"
@@ -45,13 +55,15 @@ export function Bookshelf3D({ books = [] }) {
                   className="absolute inset-2 rounded-sm border border-white/25"
                   style={{ transform: "translateZ(6px)" }}
                 />
-                <span
-                  className="relative z-10 font-serif text-sm leading-5 font-semibold [text-shadow:0_1px_3px_rgb(0_0_0_/_55%)]"
-                  style={{ transform: "translateZ(12px)" }}
-                >
-                  {title}
-                </span>
-                {subtitle && (
+                {!cover && (
+                  <span
+                    className="relative z-10 font-serif text-sm leading-5 font-semibold [text-shadow:0_1px_3px_rgb(0_0_0_/_55%)]"
+                    style={{ transform: "translateZ(12px)" }}
+                  >
+                    {title}
+                  </span>
+                )}
+                {!cover && subtitle && (
                   <span
                     className="absolute right-3 bottom-5 left-3 z-10 text-[0.65rem] leading-4 text-white/85"
                     style={{ transform: "translateZ(12px)" }}

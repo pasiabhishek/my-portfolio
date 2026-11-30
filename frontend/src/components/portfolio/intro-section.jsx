@@ -19,19 +19,51 @@ export default function IntroSection() {
   }, []);
 
   const lenis = useLenis(
-    (instance) => updateProgress(instance.scroll),
+    (instance) => {
+      if (!window.matchMedia("(max-width: 767px)").matches) {
+        updateProgress(instance.scroll);
+      }
+    },
     [updateProgress],
   );
 
   useEffect(() => {
+    const mobileQuery = window.matchMedia("(max-width: 767px)");
+    let frame = 0;
+
+    const updateMobileProgress = () => {
+      const intro = introRef.current;
+      if (!intro) return;
+
+      const distance = intro.offsetHeight - window.innerHeight;
+      const scrolled = Math.max(0, -intro.getBoundingClientRect().top);
+      const progress = distance > 0 ? Math.min(1, scrolled / distance) : 1;
+      intro.style.setProperty("--scroll-progress", String(progress));
+    };
+
+    const handleScroll = () => {
+      if (!mobileQuery.matches || frame) return;
+      frame = window.requestAnimationFrame(() => {
+        frame = 0;
+        updateMobileProgress();
+      });
+    };
+
     const handleResize = () => {
-      updateProgress(lenis?.scroll ?? window.scrollY);
+      if (mobileQuery.matches) {
+        updateMobileProgress();
+      } else {
+        updateProgress(lenis?.scroll ?? window.scrollY);
+      }
     };
 
     handleResize();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     window.addEventListener("resize", handleResize);
     return () => {
+      window.removeEventListener("scroll", handleScroll);
       window.removeEventListener("resize", handleResize);
+      if (frame) window.cancelAnimationFrame(frame);
     };
   }, [lenis, updateProgress]);
 

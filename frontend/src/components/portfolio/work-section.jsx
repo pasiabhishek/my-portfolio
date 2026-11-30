@@ -44,11 +44,13 @@ export default function WorkSection() {
                 title: "Lekh by Aazam",
                 subtitle: "Paperback · Author: Master Aazam",
                 color: "#525252",
+                cover: "/books/lekh-by-aazam-book-cover.jpg",
               },
               {
                 title: "Raagwaanjyoti: The Light of Melodies",
                 subtitle: "Creative publication",
                 color: "#171717",
+                cover: "/books/raagwaanjyoti-the-light-of-melodies-book-cover.jpg",
               },
             ]}
           />
