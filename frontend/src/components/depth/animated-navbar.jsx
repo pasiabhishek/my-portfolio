@@ -44,7 +44,7 @@ export function AnimatedNavbar({
 
   return (
     <motion.header
-      className={`${className} z-50 mx-0 mt-0 w-[100dvw] max-w-none border-b border-white/10 bg-black/90 px-4 py-3 text-white shadow-[0_16px_40px_rgb(0_0_0_/_35%)] backdrop-blur-xl sm:px-5`}
+      className={`${className} z-50 mx-0 mt-0 w-full max-w-none border-b border-white/10 bg-black/90 px-4 py-3 text-white shadow-[0_16px_40px_rgb(0_0_0_/_35%)] backdrop-blur-xl sm:px-5`}
       initial={shouldReduceMotion ? false : { opacity: 0, y: -14 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{

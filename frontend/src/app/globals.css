@@ -1,5 +1,16 @@
 @import "tailwindcss";
 
+:root {
+  --font-dm-sans: Arial, Helvetica, sans-serif;
+  --font-instrument-serif: Georgia, "Times New Roman", serif;
+  --font-geist-mono: "Courier New", monospace;
+}
+
+body {
+  width: 100dvw;
+  overflow-x: hidden;
+}
+
 @theme inline {
   --font-sans: var(--font-dm-sans);
   --font-serif: var(--font-instrument-serif);

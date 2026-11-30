@@ -1,5 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Suspense } from "react";
+import CurrentYear from "@/components/current-year";
 import { siteName, siteUrl } from "@/lib/site-config";
 
 const galleryUrl = `${siteUrl}/gallery`;
@@ -346,7 +348,7 @@ export default function GalleryPage() {
           </div>
 
           <p className="border-t border-white/15 pt-5 text-xs text-white/45 md:col-span-3">
-            © {new Date().getFullYear()} Pasi Abhishek · Mumbai, India
+            © <Suspense fallback=""><CurrentYear /></Suspense> Pasi Abhishek · Mumbai, India
           </p>
         </div>
       </footer>
