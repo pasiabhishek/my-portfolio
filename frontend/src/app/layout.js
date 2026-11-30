@@ -1,4 +1,5 @@
 import LenisProvider from "@/components/lenis-provider";
+import CursorDrawEffect from "@/components/cursor-draw-effect";
 import { siteName, siteUrl } from "@/lib/site-config";
 import "./globals.css";
 import "lenis/dist/lenis.css";
@@ -72,6 +73,7 @@ export default function RootLayout({ children }) {
       className="h-full font-sans antialiased"
     >
       <body className="min-h-full flex flex-col">
+        <CursorDrawEffect />
         <LenisProvider>{children}</LenisProvider>
       </body>
     </html>
