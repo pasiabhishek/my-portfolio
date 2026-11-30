@@ -85,8 +85,10 @@ export async function SocialCard() {
           <span>pasiabhishek.vercel.app</span>
         </div>
       </div>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={photo}
+        alt="Portrait of Pasi Abhishek"
         width={350}
         height={490}
         style={{
