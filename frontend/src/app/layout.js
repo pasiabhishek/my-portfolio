@@ -1,5 +1,6 @@
 import { DM_Sans, Geist_Mono, Instrument_Serif } from "next/font/google";
 import LenisProvider from "@/components/lenis-provider";
+import { siteName, siteUrl } from "@/lib/site-config";
 import "./globals.css";
 import "lenis/dist/lenis.css";
 
@@ -20,9 +21,66 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const siteTitle = "Pasi Abhishek (Master Aazam) | Official Portfolio";
+const siteDescription =
+  "Official portfolio of Pasi Abhishek, known as Master Aazam and Aazamira — a Mumbai-based software engineer, full-stack developer, author, and creative artist.";
+
 export const metadata = {
-  title: "Pasi Abhishek | Portfolio",
-  description: "Portfolio of Pasi Abhishek, also known as Master Aazam.",
+  metadataBase: new URL(siteUrl),
+  applicationName: siteName,
+  title: {
+    default: siteTitle,
+    template: "%s | Pasi Abhishek",
+  },
+  description: siteDescription,
+  alternates: {
+    canonical: "/",
+  },
+  authors: [{ name: "Pasi Abhishek", url: siteUrl }],
+  creator: "Pasi Abhishek",
+  publisher: "Pasi Abhishek",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-video-preview": -1,
+      "max-snippet": -1,
+    },
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    url: "/",
+    siteName,
+    title: siteTitle,
+    description: siteDescription,
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "Pasi Abhishek, also known as Master Aazam and Aazamira",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    site: "@masteraazam",
+    creator: "@masteraazam",
+    title: siteTitle,
+    description: siteDescription,
+    images: [
+      {
+        url: "/twitter-image",
+        width: 1200,
+        height: 630,
+        alt: "Pasi Abhishek, also known as Master Aazam and Aazamira",
+      },
+    ],
+  },
 };
 
 export default function RootLayout({ children }) {

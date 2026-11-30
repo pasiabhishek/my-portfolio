@@ -1,3 +1,4 @@
+import Link from "next/link";
 import SectionHeading from "@/components/portfolio/section-heading";
 import { DepthSurface, ProfileCard } from "@/components/depth";
 
@@ -12,17 +13,25 @@ export default function AboutSection() {
                 Technology, shaped by story.
               </h2>
               <p className="mt-7 max-w-2xl leading-8 text-neutral-600">
-                I’m Pasi Abhishek, though most people know me as Master Aazam. I work
-                across software development and creative storytelling, bringing
-                together technology, digital experiences, music, poetry, and film.
-                I enjoy building responsive, user-friendly websites and creating
-                work that connects technology with media.
+                I’m Pasi Abhishek, though most people know me as Master Aazam.
+                I also share creative work as Aazamira. I work across software
+                development and creative storytelling, bringing together
+                technology, digital experiences, music, poetry, and film. I enjoy
+                building responsive, user-friendly websites and creating work
+                that connects technology with media.
               </p>
               <p className="mt-5 max-w-2xl leading-8 text-neutral-600">
                 I’m pursuing a B.Sc. in Information Technology at Ramniranjan
                 Jhunjhunwala College and have worked on frontend interfaces during
                 a web development internship with InAmigos Foundation.
               </p>
+              <Link
+                href="/about/me"
+                className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-neutral-800 underline decoration-black/30 underline-offset-4 hover:decoration-black"
+              >
+                Read more about me
+                <span aria-hidden="true">↗</span>
+              </Link>
             </div>
           </DepthSurface>
           <ProfileCard
