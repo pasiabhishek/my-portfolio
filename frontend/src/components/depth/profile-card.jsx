@@ -57,7 +57,7 @@ export function ProfileCard({
         className="absolute inset-0 translate-x-3 translate-y-4 rounded-2xl bg-neutral-800 shadow-[0_28px_55px_rgb(0_0_0_/_25%)]"
       />
       <motion.article
-        className="relative w-full overflow-hidden rounded-2xl border border-white/70 bg-[linear-gradient(145deg,#ffffff,#e9e9e9_72%,#dcdcdc)] p-7 shadow-[0_18px_45px_rgb(0_0_0_/_13%),inset_0_1px_0_rgb(255_255_255_/_90%)]"
+        className="profile-card-3d relative w-full overflow-hidden rounded-2xl border border-white/70 bg-[linear-gradient(145deg,#ffffff,#e9e9e9_72%,#dcdcdc)] p-7 shadow-[0_18px_45px_rgb(0_0_0_/_13%),inset_0_1px_0_rgb(255_255_255_/_90%)]"
         style={{
           rotateX,
           rotateY,

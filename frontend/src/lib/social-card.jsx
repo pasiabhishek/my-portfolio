@@ -1,11 +1,20 @@
-export function SocialCard() {
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
+
+const profileImageData = readFile(
+  join(process.cwd(), "src/assets/images/profileImage.jpg"),
+).then((image) => `data:image/jpeg;base64,${image.toString("base64")}`);
+
+export async function SocialCard() {
+  const photo = await profileImageData;
+
   return (
     <div
       style={{
         width: "100%",
         height: "100%",
         display: "flex",
-        flexDirection: "column",
+        alignItems: "center",
         justifyContent: "space-between",
         padding: "64px 76px",
         backgroundColor: "#050505",
@@ -16,61 +25,79 @@ export function SocialCard() {
       <div
         style={{
           display: "flex",
+          flexDirection: "column",
           justifyContent: "space-between",
-          alignItems: "center",
-          color: "#a3a3a3",
-          fontSize: 22,
-          letterSpacing: "0.24em",
+          height: "100%",
+          flex: 1,
+          paddingRight: 48,
         }}
       >
-        <span>PORTFOLIO</span>
-        <span style={{ letterSpacing: "0.08em" }}>MUMBAI, INDIA</span>
-      </div>
-      <div style={{ display: "flex", flexDirection: "column" }}>
-        <span
+        <div
           style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
             color: "#a3a3a3",
-            fontSize: 29,
-            letterSpacing: "0.04em",
+            fontSize: 22,
+            letterSpacing: "0.24em",
           }}
         >
-          Pasi Abhishek
-        </span>
-        <span
+          <span>PORTFOLIO</span>
+          <span style={{ letterSpacing: "0.08em" }}>MUMBAI, INDIA</span>
+        </div>
+        <div style={{ display: "flex", flexDirection: "column" }}>
+          <span style={{ color: "#a3a3a3", fontSize: 29, letterSpacing: "0.04em" }}>
+            Pasi Abhishek
+          </span>
+          <span
+            style={{
+              marginTop: 8,
+              fontFamily: "Georgia",
+              fontSize: 76,
+              letterSpacing: "-0.045em",
+              lineHeight: 1,
+            }}
+          >
+            Master Aazam
+          </span>
+          <span
+            style={{
+              marginTop: 12,
+              color: "#a3a3a3",
+              fontSize: 19,
+              letterSpacing: "0.08em",
+            }}
+          >
+            AAZAMIRA · SOFTWARE ENGINEER · AUTHOR
+          </span>
+        </div>
+        <div
           style={{
-            marginTop: 8,
-            fontFamily: "Georgia",
-            fontSize: 88,
-            letterSpacing: "-0.045em",
-            lineHeight: 1,
-          }}
-        >
-          Master Aazam
-        </span>
-        <span
-          style={{
-            marginTop: 12,
+            display: "flex",
+            justifyContent: "space-between",
+            borderTop: "1px solid #404040",
+            paddingTop: 18,
             color: "#a3a3a3",
-            fontSize: 23,
-            letterSpacing: "0.11em",
+            fontSize: 18,
           }}
         >
-          AAZAMIRA · SOFTWARE ENGINEER · AUTHOR
-        </span>
+          <span>Creative technology &amp; storytelling</span>
+          <span>pasiabhishek.vercel.app</span>
+        </div>
       </div>
-      <div
+      <img
+        src={photo}
+        width={350}
+        height={490}
         style={{
-          display: "flex",
-          justifyContent: "space-between",
-          borderTop: "1px solid #404040",
-          paddingTop: 18,
-          color: "#a3a3a3",
-          fontSize: 20,
+          width: 350,
+          height: 490,
+          objectFit: "cover",
+          objectPosition: "center 30%",
+          borderRadius: 24,
+          border: "2px solid #404040",
         }}
-      >
-        <span>Creative technology & storytelling</span>
-        <span>pasiabhishek.vercel.app</span>
-      </div>
+      />
     </div>
   );
 }

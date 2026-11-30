@@ -38,6 +38,28 @@ body {
   }
 }
 
+@media (pointer: coarse) {
+  #about .about-depth-surface,
+  #about .profile-card-3d,
+  #about [style*="translateZ"] {
+    transform: none !important;
+    transform-style: flat !important;
+  }
+
+  #about a,
+  #about button {
+    min-height: 44px;
+    touch-action: manipulation;
+  }
+
+  a:hover,
+  button:not(:disabled):hover,
+  a:active,
+  button:not(:disabled):active {
+    transform: none;
+  }
+}
+
 @theme inline {
   --font-sans: var(--font-dm-sans);
   --font-serif: var(--font-instrument-serif);
