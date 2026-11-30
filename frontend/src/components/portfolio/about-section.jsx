@@ -26,7 +26,7 @@ export default function AboutSection() {
                 a web development internship with InAmigos Foundation.
               </p>
               <Link
-                href="/about/me"
+                href="/about"
                 className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-neutral-800 underline decoration-black/30 underline-offset-4 hover:decoration-black"
               >
                 Read more about me

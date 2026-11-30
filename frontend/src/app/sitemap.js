@@ -8,7 +8,7 @@ export default function sitemap() {
       priority: 1,
     },
     {
-      url: `${siteUrl}/about/me`,
+      url: `${siteUrl}/about`,
       changeFrequency: "monthly",
       priority: 0.8,
     },
