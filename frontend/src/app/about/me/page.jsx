@@ -21,25 +21,6 @@ const masterLetters = [
   ["R", "Reality"],
 ];
 
-const milestones = [
-  {
-    label: "Origin",
-    detail: "Born in Mumbai, India, and raised in a lower-middle-class family.",
-  },
-  {
-    label: "School years",
-    detail: "A first-rank holder every year at school.",
-  },
-  {
-    label: "Recognition",
-    detail: "Received the Student of the Year recognition twice.",
-  },
-  {
-    label: "Scholarships",
-    detail: "Appeared on scholarship merit lists in Classes 5 and 8.",
-  },
-];
-
 const aboutStructuredData = {
   "@context": "https://schema.org",
   "@graph": [
@@ -303,25 +284,30 @@ export default function AboutMePage() {
                   >
                     Mumbai. The beginning, not the boundary.
                   </h2>
-                  <p className="mt-6 max-w-lg leading-8 text-neutral-600">
-                    I was born in Mumbai and raised in a lower-middle-class
-                    family. My early school years are marked by a few specific
-                    recognitions:
+                  <div className="mt-6 max-w-lg space-y-5 leading-8 text-neutral-600">
+                    <p>
+                      I was born in Mumbai, India, and raised in a lower-middle-class
+                      family. Those early years shaped my perspective and taught me
+                      to stay curious, work steadily, and look for possibilities in
+                      the world around me.
+                    </p>
+                    <p>
+                      At school, I ranked first each year and received the Student
+                      of the Year recognition twice. I also appeared on scholarship
+                      merit lists in Classes 5 and 8. These experiences became part
+                      of my story, but they were only the beginning of a broader
+                      interest in technology, writing, and creative work.
+                    </p>
+                  </div>
+                </div>
+                <div className="border-t border-black/15 pt-5">
+                  <p className="leading-8 text-neutral-700">
+                    My background brings together a Mumbai upbringing, a strong
+                    academic foundation, and a lasting drive to learn. Today, that
+                    drive informs my work as a software developer and my creative
+                    practice as a poet, writer, and storyteller.
                   </p>
                 </div>
-                <dl className="border-t border-black/15">
-                  {milestones.map(({ label, detail }) => (
-                    <div
-                      key={label}
-                      className="grid gap-2 border-b border-black/15 py-5 sm:grid-cols-[10rem_1fr] sm:gap-6"
-                    >
-                      <dt className="text-[0.68rem] font-semibold tracking-[0.16em] text-neutral-500 uppercase">
-                        {label}
-                      </dt>
-                      <dd className="leading-7 text-neutral-700">{detail}</dd>
-                    </div>
-                  ))}
-                </dl>
               </div>
             </section>
           </ScrollReveal>
