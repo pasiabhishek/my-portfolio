@@ -75,10 +75,10 @@ export default function CursorDrawEffect() {
         const opacity = Math.max(0, 1 - age / TRAIL_LIFETIME);
         context.lineCap = "round";
         context.lineJoin = "round";
-        context.strokeStyle = `rgba(243, 206, 132, ${opacity * 0.42})`;
-        context.lineWidth = 1.5;
-        context.shadowColor = `rgba(243, 206, 132, ${opacity * 0.7})`;
-        context.shadowBlur = 9;
+        context.strokeStyle = `rgba(212, 212, 212, ${opacity * 0.72})`;
+        context.lineWidth = 3;
+        context.shadowColor = `rgba(0, 0, 0, ${opacity * 0.55})`;
+        context.shadowBlur = 12;
         context.stroke();
       }
 
@@ -86,31 +86,50 @@ export default function CursorDrawEffect() {
         follower.x += (pointer.x - follower.x) * 0.19;
         follower.y += (pointer.y - follower.y) * 0.19;
         const distance = Math.hypot(pointer.x - follower.x, pointer.y - follower.y);
-        const radius = interactive ? 19 : 13;
+        const radiusX = interactive ? 13 : 10;
+        const radiusY = interactive ? 11 : 8;
 
         context.beginPath();
-        context.arc(follower.x, follower.y, radius, 0, Math.PI * 2);
-        context.strokeStyle = interactive
-          ? "rgba(255, 232, 185, 0.88)"
-          : "rgba(243, 206, 132, 0.58)";
-        context.lineWidth = 1;
-        context.shadowColor = "rgba(243, 206, 132, 0.42)";
-        context.shadowBlur = 12;
+        context.ellipse(follower.x, follower.y, radiusX, radiusY, -0.18, 0, Math.PI * 2);
+        context.strokeStyle = interactive ? "rgba(255, 255, 255, 0.95)" : "rgba(212, 212, 212, 0.82)";
+        context.lineWidth = 1.5;
+        context.shadowColor = "rgba(0, 0, 0, 0.7)";
+        context.shadowBlur = 8;
         context.stroke();
 
-        if (interactive) {
-          context.beginPath();
-          context.arc(follower.x, follower.y, 2, 0, Math.PI * 2);
-          context.fillStyle = "rgba(255, 248, 232, 0.95)";
-          context.fill();
-        }
-
+        // Draw a small pen with its nib at the pointer and body trailing behind.
+        const velocityX = pointer.x - follower.x;
+        const velocityY = pointer.y - follower.y;
+        const angle = Math.hypot(velocityX, velocityY) > 0.5
+          ? Math.atan2(velocityY, velocityX)
+          : -Math.PI / 4;
+        context.save();
+        context.translate(pointer.x, pointer.y);
+        context.rotate(angle);
+        context.lineCap = "round";
+        context.lineJoin = "round";
+        context.shadowColor = "rgba(0, 0, 0, 0.65)";
+        context.shadowBlur = 5;
         context.beginPath();
-        context.arc(pointer.x, pointer.y, 2, 0, Math.PI * 2);
-        context.fillStyle = "rgba(255, 248, 232, 0.95)";
-        context.shadowColor = "rgba(243, 206, 132, 0.8)";
-        context.shadowBlur = 8;
+        context.moveTo(0, 0);
+        context.lineTo(-5, -2.6);
+        context.lineTo(-20, -2.6);
+        context.lineTo(-22, 0);
+        context.lineTo(-20, 2.6);
+        context.lineTo(-5, 2.6);
+        context.closePath();
+        context.fillStyle = "#f5f5f4";
         context.fill();
+        context.strokeStyle = "#404040";
+        context.lineWidth = 1;
+        context.stroke();
+        context.beginPath();
+        context.moveTo(-5, -2.6);
+        context.lineTo(-5, 2.6);
+        context.strokeStyle = "#a3a3a3";
+        context.lineWidth = 1.5;
+        context.stroke();
+        context.restore();
         context.shadowBlur = 0;
 
         if (distance > 0.35) {
