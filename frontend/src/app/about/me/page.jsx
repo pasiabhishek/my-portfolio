@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import profileImage from "@/assets/images/profileImage.jpg";
 import { ScrollProgress, ScrollReveal } from "@/components/depth";
+import PageNavigation from "@/components/portfolio/page-navigation";
 import { skillTags } from "@/components/portfolio/skills-data";
 import { siteName, siteUrl } from "@/lib/site-config";
 
@@ -110,24 +111,7 @@ export default function AboutMePage() {
   return (
     <>
       <ScrollProgress />
-      <header className="bg-[#050505] text-white">
-        <nav
-          aria-label="About page navigation"
-          className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-6 py-5 sm:px-10"
-        >
-          <Link href="/" className="font-serif text-xl">
-            Pasi Abhishek
-          </Link>
-          <div className="flex items-center gap-5 text-sm text-white/75">
-            <Link href="/#work" className="hover:text-white">
-              Work
-            </Link>
-            <Link href="/#contact" className="hover:text-white">
-              Contact
-            </Link>
-          </div>
-        </nav>
-      </header>
+      <PageNavigation />
 
       <main className="min-h-screen bg-neutral-100 bg-[image:radial-gradient(rgb(0_0_0_/_3%)_0.55px,transparent_0.75px),linear-gradient(135deg,rgb(255_255_255_/_70%),transparent_46%,rgb(0_0_0_/_2%))] bg-[length:8px_8px,100%_100%] text-neutral-950 [color-scheme:light]">
         <script
@@ -368,10 +352,10 @@ export default function AboutMePage() {
                 </article>
               </div>
               <Link
-                href="/#work"
+                href="/books"
                 className="mt-10 inline-flex items-center gap-2 text-sm font-semibold text-neutral-800 underline decoration-black/30 underline-offset-4 hover:decoration-black"
               >
-                See books and projects
+                Explore the books
                 <span aria-hidden="true">↗</span>
               </Link>
             </section>
@@ -416,7 +400,7 @@ export default function AboutMePage() {
                     something meaningful.
                   </blockquote>
                   <Link
-                    href="/#work"
+                    href="/projects"
                     className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-neutral-800 underline decoration-black/30 underline-offset-4 hover:decoration-black"
                   >
                     Explore selected projects
@@ -469,7 +453,7 @@ export default function AboutMePage() {
                   — Master Aazam
                 </p>
                 <Link
-                  href="/#contact"
+                  href="mailto:pasiabhishek.aazam@gmail.com"
                   className="inline-flex min-h-11 items-center gap-2 border-b border-black pb-1 text-sm font-semibold text-neutral-900"
                 >
                   Get in touch

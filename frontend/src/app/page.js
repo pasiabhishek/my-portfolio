@@ -15,6 +15,7 @@ import {
   ScrollProgress,
   ScrollReveal,
 } from "@/components/depth";
+import { pageNavigationItems } from "@/lib/site-navigation";
 
 const profileId = `${siteUrl}/#person`;
 const websiteId = `${siteUrl}/#website`;
@@ -92,24 +93,7 @@ export default function Home() {
             Pasi Abhishek
           </Link>
         }
-        items={[
-          { label: "About", href: "#about" },
-          { label: "Skills", href: "#skills" },
-          { label: "Experience", href: "#experience" },
-          { label: "Work", href: "#work" },
-          { label: "Education", href: "#education" },
-          { label: "Testimonials", href: "#testimonials" },
-          { label: "Gallery", href: "/gallery" },
-          { label: "Contact", href: "#contact" },
-        ]}
-        actions={
-          <a
-            href="mailto:pasiabhishek.aazam@gmail.com"
-            className="rounded-xl bg-white px-4 py-2 text-sm font-semibold text-black transition hover:bg-neutral-200"
-          >
-            Get in touch
-          </a>
-        }
+        items={pageNavigationItems}
       />
       <IntroSection />
       <div className="w-screen min-h-screen bg-neutral-100 bg-[image:radial-gradient(rgb(0_0_0_/_3%)_0.55px,transparent_0.75px),linear-gradient(135deg,rgb(255_255_255_/_70%),transparent_46%,rgb(0_0_0_/_2%))] bg-[length:8px_8px,100%_100%] text-neutral-950 [color-scheme:light]">

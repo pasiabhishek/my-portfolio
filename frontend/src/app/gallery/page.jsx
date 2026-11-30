@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 import CurrentYear from "@/components/current-year";
+import PageNavigation from "@/components/portfolio/page-navigation";
 import { siteName, siteUrl } from "@/lib/site-config";
 
 const galleryUrl = `${siteUrl}/gallery`;
@@ -211,24 +212,7 @@ export default function GalleryPage() {
           __html: JSON.stringify(galleryStructuredData).replace(/</g, "\\u003c"),
         }}
       />
-      <header className="bg-[#050505] text-white">
-        <nav
-          aria-label="Gallery page navigation"
-          className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-6 py-5 sm:px-10"
-        >
-          <Link href="/" className="font-serif text-xl">
-            Pasi Abhishek
-          </Link>
-          <div className="flex items-center gap-5 text-sm text-white/75">
-            <Link href="/about/me" className="hover:text-white">
-              About
-            </Link>
-            <Link href="/#contact" className="hover:text-white">
-              Contact
-            </Link>
-          </div>
-        </nav>
-      </header>
+      <PageNavigation />
 
       <div className="mx-auto max-w-6xl px-6 sm:px-10">
         <section aria-labelledby="gallery-title" className="py-16 sm:py-24">
@@ -299,7 +283,10 @@ export default function GalleryPage() {
                 <Link href="/gallery" className="hover:text-white">Gallery</Link>
               </li>
               <li>
-                <Link href="/#work" className="hover:text-white">Work</Link>
+                <Link href="/books" className="hover:text-white">Books</Link>
+              </li>
+              <li>
+                <Link href="/projects" className="hover:text-white">Projects</Link>
               </li>
             </ul>
           </nav>

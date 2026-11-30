@@ -1,0 +1,110 @@
+import PageNavigation from "@/components/portfolio/page-navigation";
+import { CardsSection, ScrollProgress, ScrollReveal } from "@/components/depth";
+import { siteName, siteUrl } from "@/lib/site-config";
+
+const projectsUrl = `${siteUrl}/projects`;
+const projects = [
+  {
+    id: "adda",
+    category: "Social platform",
+    title: "Adda",
+    excerpt:
+      "A creator-focused social platform project. Development status and feature availability are not specified.",
+    author: "Pasi Abhishek",
+    href: "https://github.com/pasiabhishek/adda",
+  },
+  {
+    id: "artisthood",
+    category: "Creative discovery",
+    title: "ArtistHood",
+    excerpt:
+      "A creative discovery project with booking and social features. Development status and feature availability are not specified.",
+    author: "Pasi Abhishek",
+    href: "https://github.com/pasiabhishek/ArtistHood",
+  },
+];
+
+const projectsStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: "Projects by Pasi Abhishek",
+  description:
+    "Selected software and creative projects by Pasi Abhishek, known as Master Aazam.",
+  url: projectsUrl,
+  inLanguage: "en-IN",
+  mainEntity: {
+    "@type": "ItemList",
+    itemListElement: projects.map((project, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      item: {
+        "@type": "SoftwareSourceCode",
+        name: project.title,
+        description: project.excerpt,
+        codeRepository: project.href,
+        creator: { "@type": "Person", name: project.author },
+      },
+    })),
+  },
+};
+
+export const metadata = {
+  title: "Projects",
+  description:
+    "Explore selected software and creative projects by Pasi Abhishek, known as Master Aazam.",
+  alternates: { canonical: projectsUrl },
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    url: projectsUrl,
+    siteName,
+    title: "Projects by Pasi Abhishek (Master Aazam)",
+    description:
+      "Explore selected software and creative projects by Pasi Abhishek, known as Master Aazam.",
+  },
+};
+
+export default function ProjectsPage() {
+  return (
+    <main className="min-h-screen bg-neutral-100 bg-[image:radial-gradient(rgb(0_0_0_/_3%)_0.55px,transparent_0.75px),linear-gradient(135deg,rgb(255_255_255_/_70%),transparent_46%,rgb(0_0_0_/_2%))] bg-[length:8px_8px,100%_100%] text-neutral-950 [color-scheme:light]">
+      <ScrollProgress />
+      <PageNavigation />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(projectsStructuredData).replace(/</g, "\\u003c"),
+        }}
+      />
+      <div className="mx-auto max-w-6xl px-6 sm:px-10">
+        <ScrollReveal>
+          <section aria-labelledby="projects-title" className="py-16 sm:py-24">
+            <p className="mb-6 text-[0.68rem] font-semibold tracking-[0.2em] text-neutral-500 uppercase">
+              Software · Ideas · Making
+            </p>
+            <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+              <h1
+                id="projects-title"
+                className="font-serif text-6xl leading-[0.95] font-normal tracking-[-0.045em] sm:text-8xl"
+              >
+                Selected work.
+              </h1>
+              <p className="max-w-md leading-7 text-neutral-600">
+                A selection of ideas exploring creative communities, discovery,
+                and digital experiences.
+              </p>
+            </div>
+          </section>
+        </ScrollReveal>
+
+        <ScrollReveal>
+          <section
+            aria-label="Selected software projects"
+            className="border-t border-black/15 py-8 sm:py-12"
+          >
+            <CardsSection items={projects} />
+          </section>
+        </ScrollReveal>
+      </div>
+    </main>
+  );
+}

@@ -13,6 +13,16 @@ export default function sitemap() {
       priority: 0.8,
     },
     {
+      url: `${siteUrl}/books`,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
+      url: `${siteUrl}/projects`,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
       url: `${siteUrl}/gallery`,
       changeFrequency: "monthly",
       priority: 0.7,

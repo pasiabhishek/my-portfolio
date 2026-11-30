@@ -2,12 +2,15 @@
 
 import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 
-export function AnimatedNavbar({ logo, items = [], actions }) {
+export function AnimatedNavbar({ logo, items = [] }) {
   const [isVisible, setIsVisible] = useState(false);
   const [activeHref, setActiveHref] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
   const shouldReduceMotion = useReducedMotion();
+  const pathname = usePathname();
 
   useEffect(() => {
     const updateVisibility = () => setIsVisible(window.scrollY > 120);
@@ -55,15 +58,21 @@ export function AnimatedNavbar({ logo, items = [], actions }) {
 
         <nav aria-label="Primary navigation" className="hidden items-center gap-0.5 lg:flex">
           {items.map((item) => (
-            <a
+            <Link
               key={item.label}
               href={item.href}
-              aria-current={activeHref === item.href ? "location" : undefined}
+              aria-current={
+                pathname === item.href || activeHref === item.href
+                  ? "page"
+                  : undefined
+              }
               className={`relative rounded-full px-3 py-2 text-[13px] transition-colors duration-200 hover:text-white ${
-                activeHref === item.href ? "text-white" : "text-white/60"
+                pathname === item.href || activeHref === item.href
+                  ? "text-white"
+                  : "text-white/60"
               }`}
             >
-              {activeHref === item.href && (
+              {(pathname === item.href || activeHref === item.href) && (
                 <motion.span
                   layoutId="active-nav-item"
                   className="absolute inset-0 rounded-full bg-white/[0.1]"
@@ -71,14 +80,11 @@ export function AnimatedNavbar({ logo, items = [], actions }) {
                 />
               )}
               <span className="relative">{item.label}</span>
-            </a>
+            </Link>
           ))}
         </nav>
 
         <div className="flex shrink-0 items-center gap-2">
-          <div className="hidden sm:block [&_a]:rounded-full [&_a]:px-4 [&_a]:py-2 [&_a]:text-sm">
-            {actions}
-          </div>
           <button
             type="button"
             aria-expanded={menuOpen}
@@ -118,25 +124,26 @@ export function AnimatedNavbar({ logo, items = [], actions }) {
         </p>
         <div className="flex flex-col gap-1">
           {items.map((item, index) => (
-            <a
+            <Link
               key={item.label}
               href={item.href}
               tabIndex={menuOpen ? 0 : -1}
-              aria-current={activeHref === item.href ? "location" : undefined}
+              aria-current={
+                pathname === item.href || activeHref === item.href
+                  ? "page"
+                  : undefined
+              }
               onClick={() => setMenuOpen(false)}
               className={`flex items-center justify-between rounded-xl px-4 py-3.5 text-base transition ${
-                activeHref === item.href
+                pathname === item.href || activeHref === item.href
                   ? "bg-white/10 text-white"
                   : "text-white/65 hover:bg-white/5 hover:text-white"
               }`}
             >
               <span>{item.label}</span>
               <span className="text-xs text-white/30">{String(index + 1).padStart(2, "0")}</span>
-            </a>
+            </Link>
           ))}
-        </div>
-        <div className="mt-auto border-t border-white/10 pt-5 [&_a]:block [&_a]:rounded-full [&_a]:bg-white [&_a]:px-5 [&_a]:py-3 [&_a]:text-center [&_a]:text-sm [&_a]:font-semibold [&_a]:text-black">
-          {actions}
         </div>
       </motion.nav>
     </motion.header>
