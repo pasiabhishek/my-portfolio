@@ -99,6 +99,7 @@ export default function Home() {
           { label: "Work", href: "#work" },
           { label: "Education", href: "#education" },
           { label: "Testimonials", href: "#testimonials" },
+          { label: "Gallery", href: "/gallery" },
           { label: "Contact", href: "#contact" },
         ]}
         actions={
