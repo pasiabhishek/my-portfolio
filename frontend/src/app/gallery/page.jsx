@@ -2,7 +2,7 @@ import Image from "next/image";
 import { ScrollProgress, ScrollReveal } from "@/components/depth";
 import SiteFooter from "@/components/portfolio/site-footer";
 import SiteNavbar from "@/components/portfolio/site-navbar";
-import { siteName, siteUrl } from "@/lib/site-config";
+import { personId, siteName, siteUrl, websiteId } from "@/lib/site-config";
 
 const galleryUrl = `${siteUrl}/gallery`;
 const galleryDescription =
@@ -168,7 +168,7 @@ const photos = [
 ];
 
 export const metadata = {
-  title: "Pasi Abhishek Gallery | Photos, Events & Performances",
+  title: { absolute: "Gallery | Pasi Abhishek (Master Aazam)" },
   description: galleryDescription,
   alternates: { canonical: galleryUrl },
   openGraph: {
@@ -179,6 +179,14 @@ export const metadata = {
     title: "Gallery | Pasi Abhishek (Master Aazam)",
     description: galleryDescription,
   },
+  twitter: {
+    card: "summary_large_image",
+    site: "@masteraazam",
+    creator: "@masteraazam",
+    title: "Gallery | Pasi Abhishek (Master Aazam)",
+    description: galleryDescription,
+    images: ["/twitter-image"],
+  },
 };
 
 const galleryStructuredData = {
@@ -188,7 +196,9 @@ const galleryStructuredData = {
   description: galleryDescription,
   url: galleryUrl,
   inLanguage: "en-IN",
+  isPartOf: { "@id": websiteId },
   author: {
+    "@id": personId,
     "@type": "Person",
     name: "Pasi Abhishek",
     alternateName: "Master Aazam",
@@ -251,7 +261,7 @@ export default function GalleryPage() {
                   alt={photo.alt}
                   width={photo.width}
                   height={photo.height}
-                  priority={index < 3}
+                  priority={index === 0}
                   sizes="(max-width: 640px) 46vw, (max-width: 1024px) 30vw, 360px"
                   className="block h-auto w-full transition-transform duration-500 ease-out group-hover:scale-[1.015] motion-reduce:transform-none motion-reduce:transition-none"
                 />

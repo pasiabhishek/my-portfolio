@@ -1,7 +1,8 @@
 import { CardsSection, ScrollProgress, ScrollReveal } from "@/components/depth";
 import SiteFooter from "@/components/portfolio/site-footer";
 import SiteNavbar from "@/components/portfolio/site-navbar";
-import { siteName, siteUrl } from "@/lib/site-config";
+import Link from "next/link";
+import { personId, siteName, siteUrl, websiteId } from "@/lib/site-config";
 
 const projectsUrl = `${siteUrl}/projects`;
 const projects = [
@@ -32,6 +33,7 @@ const projectsStructuredData = {
     "Selected software and creative projects by Pasi Abhishek, known as Master Aazam.",
   url: projectsUrl,
   inLanguage: "en-IN",
+  isPartOf: { "@id": websiteId },
   mainEntity: {
     "@type": "ItemList",
     itemListElement: projects.map((project, index) => ({
@@ -42,14 +44,19 @@ const projectsStructuredData = {
         name: project.title,
         description: project.excerpt,
         codeRepository: project.href,
-        creator: { "@type": "Person", name: project.author },
+        creator: {
+          "@id": personId,
+          "@type": "Person",
+          name: project.author,
+          alternateName: "Master Aazam",
+        },
       },
     })),
   },
 };
 
 export const metadata = {
-  title: "Projects by Pasi Abhishek (Master Aazam)",
+  title: { absolute: "Projects by Pasi Abhishek (Master Aazam)" },
   description:
     "Explore Adda, ArtistHood, and selected software projects by Pasi Abhishek, a full-stack developer and creative technologist known as Master Aazam.",
   alternates: { canonical: projectsUrl },
@@ -61,6 +68,14 @@ export const metadata = {
     title: "Projects by Pasi Abhishek (Master Aazam)",
     description:
       "Explore selected software and creative projects by Pasi Abhishek, known as Master Aazam.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    site: "@masteraazam",
+    creator: "@masteraazam",
+    title: "Projects by Pasi Abhishek (Master Aazam)",
+    description: "Explore selected software projects by Pasi Abhishek, known as Master Aazam.",
+    images: ["/twitter-image"],
   },
 };
 
@@ -89,8 +104,9 @@ export default function ProjectsPage() {
                 Selected work.
               </h1>
               <p className="max-w-md leading-7 text-neutral-600">
-                A selection of ideas exploring creative communities, discovery,
-                and digital experiences.
+                Software and creative projects by Pasi Abhishek, known as Master
+                Aazam, exploring creative communities, discovery, and digital
+                experiences.
               </p>
             </div>
           </section>
@@ -113,6 +129,10 @@ export default function ProjectsPage() {
             </a>
           </section>
         </ScrollReveal>
+        <nav aria-label="Related work" className="flex flex-wrap gap-x-6 gap-y-3 border-t border-black/15 py-8 text-sm">
+          <Link className="underline underline-offset-4" href="/about#code">Read about Pasi Abhishek’s development work</Link>
+          <Link className="underline underline-offset-4" href="/books">Explore writing by Pasi Abhishek</Link>
+        </nav>
       </div>
       <SiteFooter />
     </main>

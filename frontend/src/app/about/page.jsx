@@ -5,13 +5,12 @@ import { ScrollProgress, ScrollReveal } from "@/components/depth";
 import SiteFooter from "@/components/portfolio/site-footer";
 import SiteNavbar from "@/components/portfolio/site-navbar";
 import { skillTags } from "@/components/portfolio/skills-data";
-import { siteName, siteUrl } from "@/lib/site-config";
+import { personId, siteName, siteUrl, socialProfiles, websiteId } from "@/lib/site-config";
 
 const aboutUrl = `${siteUrl}/about`;
 const aboutTitle = "About Master Aazam | Pasi Abhishek";
 const aboutDescription =
-  "Meet Pasi Abhishek, known as Master Aazam and sharing creative work as Aazamira — a Mumbai-born software developer, poet, writer, and storyteller.";
-const personId = `${siteUrl}/#person`;
+  "Meet Pasi Abhishek, known as Master Aazam and founder of Aazamira — a Mumbai-born software developer, poet, writer, and storyteller.";
 const imageUrl = new URL(profileImage.src, siteUrl).href;
 
 const masterLetters = [
@@ -30,11 +29,15 @@ const aboutStructuredData = {
       "@type": "Person",
       "@id": personId,
       name: "Pasi Abhishek",
-      alternateName: ["Master Aazam", "Aazamira"],
+      alternateName: ["Master Aazam", "Pasi Abhishek Master Aazam"],
       url: siteUrl,
       image: imageUrl,
       description:
         "Pasi Abhishek, known creatively as Master Aazam, is a Mumbai-born software developer, poet, writer, and storyteller.",
+      founderOf: {
+        "@type": "Organization",
+        name: "Aazamira",
+      },
       jobTitle: [
         "Software Developer",
         "Poet",
@@ -49,12 +52,7 @@ const aboutStructuredData = {
         addressCountry: "IN",
       },
       knowsAbout: ["React", "Next.js", "JavaScript", "Tailwind CSS", ...skillTags],
-      sameAs: [
-        "https://www.linkedin.com/in/pasi-abhishek/",
-        "https://www.instagram.com/masteraazam/",
-        "https://x.com/masteraazam",
-        "https://github.com/pasiabhishek",
-      ],
+      sameAs: socialProfiles,
     },
     {
       "@type": "AboutPage",
@@ -62,7 +60,7 @@ const aboutStructuredData = {
       url: aboutUrl,
       name: aboutTitle,
       description: aboutDescription,
-      isPartOf: { "@id": `${siteUrl}/#website` },
+      isPartOf: { "@id": websiteId },
       mainEntity: { "@id": personId },
       inLanguage: "en-IN",
     },
@@ -70,7 +68,7 @@ const aboutStructuredData = {
 };
 
 export const metadata = {
-  title: "About Pasi Abhishek (Master Aazam)",
+  title: { absolute: "About Pasi Abhishek (Master Aazam)" },
   description: aboutDescription,
   alternates: {
     canonical: aboutUrl,
@@ -135,13 +133,13 @@ export default function AboutMePage() {
                   id="about-title"
                   className="max-w-3xl font-serif text-5xl leading-[0.98] font-normal tracking-[-0.045em] sm:text-7xl lg:text-8xl"
                 >
-                  Not just what I make.
+                  Pasi Abhishek,
                   <br />
-                  But what makes me.
+                  known as Master Aazam.
                 </h1>
                 <p className="mt-8 max-w-2xl text-base leading-8 text-neutral-600 sm:text-lg">
-                  I’m Pasi Abhishek, known creatively as Master Aazam. I also
-                  share creative work as Aazamira. Born in Mumbai, I move between
+                  I’m Pasi Abhishek, known creatively as Master Aazam and founder
+                  of Aazamira. Born in Mumbai, I move between
                   two worlds that continually shape one another: software
                   engineering and creative expression. One teaches me to build
                   with logic; the other reminds me to create with feeling.

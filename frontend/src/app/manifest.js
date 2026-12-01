@@ -3,7 +3,7 @@ export default function manifest() {
     name: "Pasi Abhishek | Master Aazam",
     short_name: "Pasi Abhishek",
     description:
-      "Official portfolio of Pasi Abhishek, known as Master Aazam and Aazamira.",
+      "Official portfolio of Pasi Abhishek, known as Master Aazam and founder of Aazamira.",
     start_url: "/",
     scope: "/",
     icons: [

@@ -2,7 +2,8 @@ import Image from "next/image";
 import { ScrollProgress, ScrollReveal } from "@/components/depth";
 import SiteFooter from "@/components/portfolio/site-footer";
 import SiteNavbar from "@/components/portfolio/site-navbar";
-import { siteName, siteUrl } from "@/lib/site-config";
+import Link from "next/link";
+import { personId, siteName, siteUrl, websiteId } from "@/lib/site-config";
 
 const booksUrl = `${siteUrl}/books`;
 const books = [
@@ -34,6 +35,7 @@ const booksStructuredData = {
     "Poetry and literary works by Pasi Abhishek, known as Master Aazam.",
   url: booksUrl,
   inLanguage: "en-IN",
+  isPartOf: { "@id": websiteId },
   mainEntity: {
     "@type": "ItemList",
     itemListElement: books.map((book, index) => ({
@@ -42,7 +44,12 @@ const booksStructuredData = {
       item: {
         "@type": "Book",
         name: book.title,
-        author: { "@type": "Person", name: "Pasi Abhishek" },
+        author: {
+          "@id": personId,
+          "@type": "Person",
+          name: "Pasi Abhishek",
+          alternateName: "Master Aazam",
+        },
         image: new URL(book.cover, siteUrl).href,
         description: book.description,
       },
@@ -51,7 +58,7 @@ const booksStructuredData = {
 };
 
 export const metadata = {
-  title: "Books by Pasi Abhishek (Master Aazam)",
+  title: { absolute: "Books by Pasi Abhishek (Master Aazam)" },
   description:
     "Explore Lekh by Aazam and Raagwaanjyoti by Pasi Abhishek, a Mumbai-based writer and poet known creatively as Master Aazam.",
   alternates: { canonical: booksUrl },
@@ -63,6 +70,14 @@ export const metadata = {
     title: "Books by Pasi Abhishek (Master Aazam)",
     description:
       "Explore poetry and literary works by Pasi Abhishek, known as Master Aazam.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    site: "@masteraazam",
+    creator: "@masteraazam",
+    title: "Books by Pasi Abhishek (Master Aazam)",
+    description: "Explore the books and poetry of Pasi Abhishek, known as Master Aazam.",
+    images: ["/twitter-image"],
   },
 };
 
@@ -137,6 +152,10 @@ export default function BooksPage() {
             </ScrollReveal>
           ))}
         </section>
+        <nav aria-label="Related work" className="flex flex-wrap gap-x-6 gap-y-3 border-t border-black/15 py-8 text-sm">
+          <Link className="underline underline-offset-4" href="/about#writing">Read about Pasi Abhishek’s writing</Link>
+          <Link className="underline underline-offset-4" href="/projects">Explore projects by Pasi Abhishek</Link>
+        </nav>
       </div>
       <SiteFooter />
     </main>

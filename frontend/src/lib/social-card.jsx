@@ -68,7 +68,7 @@ export async function SocialCard() {
               letterSpacing: "0.08em",
             }}
           >
-            AAZAMIRA · SOFTWARE ENGINEER · AUTHOR
+            FOUNDER, AAZAMIRA · SOFTWARE ENGINEER · AUTHOR
           </span>
         </div>
         <div

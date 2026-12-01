@@ -4,9 +4,9 @@ import { siteName, siteUrl } from "@/lib/site-config";
 import "./globals.css";
 import "lenis/dist/lenis.css";
 
-const siteTitle = "Pasi Abhishek | Official Portfolio of Master Aazam";
+const siteTitle = "Pasi Abhishek (Master Aazam) | Official Website & Portfolio";
 const siteDescription =
-  "Official portfolio of Pasi Abhishek, known as Master Aazam and Aazamira — a Mumbai-based software engineer, full-stack developer, author, and creative artist.";
+  "Official portfolio of Pasi Abhishek, known as Master Aazam and founder of Aazamira — a Mumbai-based software engineer, full-stack developer, author, and creative artist.";
 
 export const metadata = {
   metadataBase: new URL(siteUrl),
@@ -14,6 +14,7 @@ export const metadata = {
   manifest: "/favicon/site.webmanifest",
   keywords: [
     "Pasi Abhishek",
+    "Pasi Abhishek Master Aazam",
     "Master Aazam",
     "Lekh by Aazam",
     "Aazamira",
@@ -75,7 +76,7 @@ export const metadata = {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "Pasi Abhishek, also known as Master Aazam and Aazamira",
+        alt: "Pasi Abhishek, known as Master Aazam and founder of Aazamira",
       },
     ],
   },
@@ -90,7 +91,7 @@ export const metadata = {
         url: "/twitter-image",
         width: 1200,
         height: 630,
-        alt: "Pasi Abhishek, also known as Master Aazam and Aazamira",
+        alt: "Pasi Abhishek, known as Master Aazam and founder of Aazamira",
       },
     ],
   },

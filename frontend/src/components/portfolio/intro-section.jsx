@@ -97,6 +97,9 @@ export default function IntroSection() {
               <h1 className="font-serif text-6xl leading-none font-normal tracking-[-0.035em] sm:text-8xl md:text-9xl">
                 Pasi Abhishek
               </h1>
+              <p className="mt-3 font-serif text-2xl text-white/80 sm:text-3xl">
+                also known as Master Aazam
+              </p>
               <p className="mt-5 text-sm text-white/75 sm:text-lg">
                 Software Engineer <span aria-hidden="true">|</span> Web Developer{" "}
                 <span aria-hidden="true">|</span> Creative Artist

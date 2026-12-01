@@ -14,7 +14,7 @@ export default function AboutSection() {
               </h2>
               <p className="mt-7 max-w-2xl leading-8 text-neutral-600">
                 I’m Pasi Abhishek, though most people know me as Master Aazam.
-                I also share creative work as Aazamira. I work across software
+                I’m also the founder of Aazamira. I work across software
                 development and creative storytelling, bringing together
                 technology, digital experiences, music, poetry, and film. I enjoy
                 building responsive, user-friendly websites and creating work
