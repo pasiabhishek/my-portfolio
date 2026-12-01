@@ -2,7 +2,7 @@ import Image from "next/image";
 import { ScrollProgress, ScrollReveal } from "@/components/depth";
 import SiteFooter from "@/components/portfolio/site-footer";
 import SiteNavbar from "@/components/portfolio/site-navbar";
-import { galleryGroups, galleryPhotos } from "@/lib/gallery-data";
+import { galleryPhotos } from "@/lib/gallery-data";
 import { buildImageObject, buildOrganization, buildPerson, buildWebsite } from "@/lib/schema";
 import { personId, siteName, siteUrl } from "@/lib/site-config";
 
@@ -51,7 +51,7 @@ export const metadata = {
 
 function GalleryFigure({ photo, priority = false }) {
   return (
-    <figure className="mb-5 break-inside-avoid overflow-hidden rounded-sm border border-black/10 bg-white shadow-sm">
+    <figure className="group mb-4 break-inside-avoid overflow-hidden rounded-sm border border-black/10 bg-white shadow-sm transition-shadow duration-300 hover:shadow-md sm:mb-5">
       <Image
         src={photo.src}
         alt={photo.alt}
@@ -60,12 +60,24 @@ function GalleryFigure({ photo, priority = false }) {
         preload={priority}
         loading={priority ? undefined : "lazy"}
         sizes="(max-width: 640px) 46vw, (max-width: 1024px) 30vw, 360px"
-        className="block h-auto w-full"
+        className="block h-auto w-full transition-transform duration-500 ease-out group-hover:scale-[1.015] motion-reduce:transform-none motion-reduce:transition-none"
       />
-      <figcaption className="p-3 text-sm leading-6 text-neutral-700">{photo.caption}</figcaption>
     </figure>
   );
 }
+
+const displayOrder = [
+  "stage-speaker-portrait", "live-speaking-event", "event-group-photo", "microphone-presentation",
+  "event-attendee-photo", "outdoor-portrait", "professional-headshot", "creative-event-speaker",
+  "live-event-host", "outdoor-professional-portrait", "public-speaking-stage", "interview-photo",
+  "stage-performance-01", "stage-performance-02", "stage-performance-03", "stage-performance-04",
+  "studio-speaking-photo", "with-creative-mentor", "black-and-white-portrait", "microphone-event-photo",
+  "live-speaking-portrait", "event-presentation-photo", "with-event-guest", "community-event-group-photo",
+  "friends-group-photo", "monochrome-headshot",
+];
+const orderedPhotos = [...galleryPhotos].sort((a, b) =>
+  displayOrder.findIndex((name) => a.src.includes(name)) - displayOrder.findIndex((name) => b.src.includes(name)),
+);
 
 export default function GalleryPage() {
   return (
@@ -79,22 +91,13 @@ export default function GalleryPage() {
             <p className="mb-6 text-[0.68rem] font-semibold tracking-[0.2em] text-neutral-500 uppercase">Pasi Abhishek · Master Aazam</p>
             <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
               <h1 className="font-serif text-6xl leading-[0.95] font-normal tracking-[-0.045em] sm:text-8xl">The gallery.</h1>
-              <p className="max-w-md leading-7 text-neutral-600">A visual collection of Pasi Abhishek, known as Master Aazam, in portraits, speaking photographs, and shared moments with other people.</p>
+              <p className="max-w-md leading-7 text-neutral-600">A collection of portraits, performances, conversations, and moments with the people who make creative spaces feel alive.</p>
             </div>
           </header>
         </ScrollReveal>
-        {galleryGroups.map((group) => (
-          <section key={group.id} aria-labelledby={`${group.id}-title`} className="border-t border-black/15 py-10 sm:py-14">
-            <h2 id={`${group.id}-title`} className="font-serif text-3xl sm:text-4xl">{group.title}</h2>
-            <p className="mt-3 mb-7 max-w-2xl leading-7 text-neutral-600">{group.intro}</p>
-            <div className="columns-2 gap-4 sm:gap-5 md:columns-3 lg:columns-4">
-              {group.photos.map((photo) => {
-                const index = galleryPhotos.indexOf(photo);
-                return <ScrollReveal key={photo.src} delay={(index % 4) * 0.035}><GalleryFigure photo={photo} priority={index === 0} /></ScrollReveal>;
-              })}
-            </div>
-          </section>
-        ))}
+        <section aria-label="Photo gallery" className="columns-2 gap-4 pb-16 sm:gap-5 sm:pb-24 md:columns-3 lg:columns-4">
+          {orderedPhotos.map((photo, index) => <ScrollReveal key={photo.src} delay={(index % 4) * 0.035} className="mb-4 break-inside-avoid sm:mb-5"><GalleryFigure photo={photo} priority={index === 0} /></ScrollReveal>)}
+        </section>
       </div>
       <SiteFooter />
     </main>
