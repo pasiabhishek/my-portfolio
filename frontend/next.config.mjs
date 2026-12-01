@@ -1,6 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  /* config options here */
+  images: { formats: ["image/avif", "image/webp"] },
   experimental: {
     agentFeedback: true,
   },
@@ -14,6 +14,9 @@ const nextConfig = {
         as: "*.css",
       },
     },
+  },
+  async redirects() {
+    return [{ source: "/gallary/:path*", destination: "/images/gallery/:path*", statusCode: 301 }];
   },
 };
 

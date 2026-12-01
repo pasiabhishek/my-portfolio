@@ -5,15 +5,14 @@ import IntroSection from "@/components/portfolio/intro-section";
 import SiteFooter from "@/components/portfolio/site-footer";
 import SiteNavbar from "@/components/portfolio/site-navbar";
 import SkillsSection from "@/components/portfolio/skills-section";
-import { skillTags } from "@/components/portfolio/skills-data";
 import TestimonialsSection from "@/components/portfolio/testimonials-section";
 import WorkSection from "@/components/portfolio/work-section";
-import profileImage from "@/assets/images/profileImage.jpg";
-import { personId, siteName, siteUrl, socialProfiles, websiteId } from "@/lib/site-config";
+import { buildOrganization, buildPerson, buildWebsite } from "@/lib/schema";
+import { personId, siteName, siteUrl, websiteId } from "@/lib/site-config";
 import { ScrollProgress, ScrollReveal } from "@/components/depth";
 
 const profilePageId = `${siteUrl}/#profile`;
-const profileImageUrl = new URL(profileImage.src, siteUrl).href;
+const profileImageUrl = `${siteUrl}/images/profile/pasi-abhishek-master-aazam.jpg`;
 
 export const metadata = {
   title: { absolute: "Pasi Abhishek (Master Aazam) | Official Website & Portfolio" },
@@ -26,6 +25,7 @@ export const metadata = {
     title: "Pasi Abhishek (Master Aazam) | Official Website & Portfolio",
     description:
       "Explore the work and portfolio of Pasi Abhishek, known as Master Aazam and founder of Aazamira - software engineer, full-stack developer, author, poet, and creative artist.",
+    images: [{ url: profileImageUrl, width: 400, height: 400, alt: "Portrait of Pasi Abhishek, known as Master Aazam" }, { url: "/opengraph-image", width: 1200, height: 630, alt: "Pasi Abhishek, known as Master Aazam" }],
   },
   twitter: {
     title: "Pasi Abhishek (Master Aazam) | Official Website & Portfolio",
@@ -37,43 +37,9 @@ export const metadata = {
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
-    {
-      "@type": "Person",
-      "@id": personId,
-      name: "Pasi Abhishek",
-      alternateName: ["Master Aazam", "Pasi Abhishek Master Aazam"],
-      url: siteUrl,
-      image: profileImageUrl,
-      description:
-        "Pasi Abhishek, known as Master Aazam and founder of Aazamira, is a Mumbai-based software engineer, full-stack developer, author, and creative artist.",
-      founderOf: {
-        "@type": "Organization",
-        name: "Aazamira",
-      },
-      jobTitle: [
-        "Software Engineer",
-        "Full-Stack Developer",
-        "Author",
-        "Creative Artist",
-      ],
-      email: "pasiabhishek.aazam@gmail.com",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "Mumbai",
-        addressRegion: "Maharashtra",
-        addressCountry: "IN",
-      },
-      knowsAbout: ["React", "Tailwind CSS", ...skillTags],
-      sameAs: socialProfiles,
-    },
-    {
-      "@type": "WebSite",
-      "@id": websiteId,
-      url: siteUrl,
-      name: siteName,
-      inLanguage: "en-IN",
-      publisher: { "@id": personId },
-    },
+    buildPerson(),
+    buildOrganization(),
+    buildWebsite(),
     {
       "@type": "ProfilePage",
       "@id": profilePageId,
@@ -81,6 +47,7 @@ const structuredData = {
       name: "Pasi Abhishek | Master Aazam",
       isPartOf: { "@id": websiteId },
       mainEntity: { "@id": personId },
+      primaryImageOfPage: { "@id": profileImageUrl },
       inLanguage: "en-IN",
     },
   ],

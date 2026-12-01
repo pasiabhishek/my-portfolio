@@ -10,7 +10,6 @@ import {
   useSpring,
   useTransform,
 } from "framer-motion";
-import profileImage from "@/assets/images/profileImage.jpg";
 
 export function ProfileCard({
   name,
@@ -92,12 +91,12 @@ export function ProfileCard({
           style={{ transform: "translateZ(38px)" }}
         >
           <Image
-            src={profileImage}
-            alt={`${name} profile photo`}
+            src="/images/profile/pasi-abhishek-master-aazam.jpg"
+            alt="Portrait of Pasi Abhishek, known as Master Aazam"
             fill
             sizes="88px"
             className="object-cover"
-            priority
+            preload
           />
         </div>
 

@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 
 const profileImageData = readFile(
-  join(process.cwd(), "src/assets/images/profileImage.jpg"),
+  join(process.cwd(), "public/images/profile/pasi-abhishek-master-aazam.jpg"),
 ).then((image) => `data:image/jpeg;base64,${image.toString("base64")}`);
 
 export async function SocialCard() {

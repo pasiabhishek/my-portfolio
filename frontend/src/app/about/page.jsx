@@ -1,17 +1,16 @@
 import Image from "next/image";
 import Link from "next/link";
-import profileImage from "@/assets/images/profileImage.jpg";
 import { ScrollProgress, ScrollReveal } from "@/components/depth";
 import SiteFooter from "@/components/portfolio/site-footer";
 import SiteNavbar from "@/components/portfolio/site-navbar";
-import { skillTags } from "@/components/portfolio/skills-data";
-import { personId, siteName, siteUrl, socialProfiles, websiteId } from "@/lib/site-config";
+import { buildOrganization, buildPerson, buildWebsite } from "@/lib/schema";
+import { personId, siteName, siteUrl, websiteId } from "@/lib/site-config";
 
 const aboutUrl = `${siteUrl}/about`;
 const aboutTitle = "About Master Aazam | Pasi Abhishek";
 const aboutDescription =
   "Meet Pasi Abhishek, known as Master Aazam and founder of Aazamira — a Mumbai-born software developer, poet, writer, and storyteller.";
-const imageUrl = new URL(profileImage.src, siteUrl).href;
+const imageUrl = `${siteUrl}/images/profile/pasi-abhishek-master-aazam.jpg`;
 
 const masterLetters = [
   ["M", "Man"],
@@ -25,35 +24,9 @@ const masterLetters = [
 const aboutStructuredData = {
   "@context": "https://schema.org",
   "@graph": [
-    {
-      "@type": "Person",
-      "@id": personId,
-      name: "Pasi Abhishek",
-      alternateName: ["Master Aazam", "Pasi Abhishek Master Aazam"],
-      url: siteUrl,
-      image: imageUrl,
-      description:
-        "Pasi Abhishek, known creatively as Master Aazam, is a Mumbai-born software developer, poet, writer, and storyteller.",
-      founderOf: {
-        "@type": "Organization",
-        name: "Aazamira",
-      },
-      jobTitle: [
-        "Software Developer",
-        "Poet",
-        "Writer",
-        "Storyteller",
-        "Creative Artist",
-      ],
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "Mumbai",
-        addressRegion: "Maharashtra",
-        addressCountry: "IN",
-      },
-      knowsAbout: ["React", "Next.js", "JavaScript", "Tailwind CSS", ...skillTags],
-      sameAs: socialProfiles,
-    },
+    buildPerson(),
+    buildOrganization(),
+    buildWebsite(),
     {
       "@type": "AboutPage",
       "@id": `${aboutUrl}#about`,
@@ -62,6 +35,7 @@ const aboutStructuredData = {
       description: aboutDescription,
       isPartOf: { "@id": websiteId },
       mainEntity: { "@id": personId },
+      primaryImageOfPage: { "@id": imageUrl },
       inLanguage: "en-IN",
     },
   ],
@@ -81,6 +55,12 @@ export const metadata = {
     title: aboutTitle,
     description: aboutDescription,
     images: [
+      {
+        url: imageUrl,
+        width: 400,
+        height: 400,
+        alt: "Pasi Abhishek, known as Master Aazam",
+      },
       {
         url: "/opengraph-image",
         width: 1200,
@@ -155,17 +135,16 @@ export default function AboutMePage() {
               <figure className="w-full max-w-sm md:justify-self-end">
                 <div className="relative aspect-[4/5] overflow-hidden border border-black/10 bg-neutral-200">
                   <Image
-                    src={profileImage}
-                    alt="Portrait of Pasi Abhishek, known creatively as Master Aazam"
+                    src="/images/profile/pasi-abhishek-master-aazam.jpg"
+                    alt="Portrait of Pasi Abhishek, known as Master Aazam"
                     fill
-                    priority
+                    preload
                     sizes="(max-width: 768px) 85vw, 32vw"
                     className="object-cover grayscale"
                   />
                 </div>
                 <figcaption className="mt-3 flex justify-between gap-4 text-xs text-neutral-500">
-                  <span>Pasi Abhishek</span>
-                  <span>Mumbai, India</span>
+                  <span>Portrait of Pasi Abhishek, known as Master Aazam.</span>
                 </figcaption>
               </figure>
             </section>
@@ -330,6 +309,7 @@ export default function AboutMePage() {
                     An original poetry collection by Master Aazam, bringing
                     together his own literary expressions.
                   </p>
+                  <Link className="mt-4 inline-block text-sm underline underline-offset-4" href="/books/lekh-by-aazam">View Lekh by Aazam</Link>
                   <p className="mt-4 text-xs tracking-[0.12em] text-neutral-500 uppercase">
                     Paperback
                   </p>
@@ -348,6 +328,7 @@ export default function AboutMePage() {
                     An epic literary work in the Mahakavya form, distinct from
                     Lekh’s original poetry collection.
                   </p>
+                  <Link className="mt-4 inline-block text-sm underline underline-offset-4" href="/books/raagwaanjyoti">View Raagwaanjyoti</Link>
                 </article>
               </div>
               <Link

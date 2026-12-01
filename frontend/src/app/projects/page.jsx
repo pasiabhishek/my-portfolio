@@ -2,6 +2,7 @@ import { CardsSection, ScrollProgress, ScrollReveal } from "@/components/depth";
 import SiteFooter from "@/components/portfolio/site-footer";
 import SiteNavbar from "@/components/portfolio/site-navbar";
 import Link from "next/link";
+import { buildOrganization, buildPerson, buildWebsite } from "@/lib/schema";
 import { personId, siteName, siteUrl, websiteId } from "@/lib/site-config";
 
 const projectsUrl = `${siteUrl}/projects`;
@@ -27,32 +28,33 @@ const projects = [
 
 const projectsStructuredData = {
   "@context": "https://schema.org",
-  "@type": "CollectionPage",
-  name: "Projects by Pasi Abhishek",
-  description:
-    "Selected software and creative projects by Pasi Abhishek, known as Master Aazam.",
-  url: projectsUrl,
-  inLanguage: "en-IN",
-  isPartOf: { "@id": websiteId },
-  mainEntity: {
-    "@type": "ItemList",
-    itemListElement: projects.map((project, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      item: {
-        "@type": "SoftwareSourceCode",
-        name: project.title,
-        description: project.excerpt,
-        codeRepository: project.href,
-        creator: {
-          "@id": personId,
-          "@type": "Person",
-          name: project.author,
-          alternateName: "Master Aazam",
-        },
+  "@graph": [
+    buildPerson(),
+    buildOrganization(),
+    buildWebsite(),
+    {
+      "@type": "CollectionPage",
+      name: "Projects by Pasi Abhishek",
+      description: "Selected software and creative projects by Pasi Abhishek, known as Master Aazam.",
+      url: projectsUrl,
+      inLanguage: "en-IN",
+      isPartOf: { "@id": websiteId },
+      mainEntity: {
+        "@type": "ItemList",
+        itemListElement: projects.map((project, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          item: {
+            "@type": "SoftwareSourceCode",
+            name: project.title,
+            description: project.excerpt,
+            ...(project.href ? { codeRepository: project.href } : {}),
+            creator: { "@id": personId },
+          },
+        })),
       },
-    })),
-  },
+    },
+  ],
 };
 
 export const metadata = {

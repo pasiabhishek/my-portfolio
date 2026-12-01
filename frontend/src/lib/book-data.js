@@ -1,0 +1,33 @@
+export const books = [
+  {
+    slug: "lekh-by-aazam",
+    name: "Lekh by Aazam",
+    category: "Poetry collection",
+    description: "An original poetry collection by Pasi Abhishek, published as Master Aazam.",
+    image: "/books/lekh-by-aazam-book-cover.jpg",
+    imageAlt: "Cover of Lekh by Aazam by Master Aazam, with a feather illustration on a light background.",
+    caption: "The cover of Lekh by Aazam shows its title above a feather illustration.",
+    width: 353,
+    height: 566,
+    bookFormat: "https://schema.org/Paperback",
+    url: "/books/lekh-by-aazam",
+    sameAs: [
+      "https://store.pothi.com/book/master-aazam-lekh-aazam/",
+      "https://play.google.com/store/books/details/Master_aazam_Lekh_By_Aazam?id=hfuTEQAAQBAJ",
+    ],
+  },
+  {
+    slug: "raagwaanjyoti",
+    name: "Raagwaanjyoti: The Light of Melodies",
+    category: "Mahakavya",
+    description: "A literary work by Pasi Abhishek, published as Master Aazam.",
+    image: "/books/raagwaanjyoti-the-light-of-melodies-book-cover.jpg",
+    imageAlt: "Cover of Raagwaanjyoti: The Light of Melodies by Master Aazam, featuring a flying bird illustration.",
+    caption: "The cover of Raagwaanjyoti shows its title and English subtitle above a flying bird illustration.",
+    width: 177,
+    height: 284,
+    bookFormat: undefined,
+    url: "/books/raagwaanjyoti",
+    sameAs: [],
+  },
+];
