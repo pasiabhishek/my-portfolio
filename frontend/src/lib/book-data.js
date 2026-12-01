@@ -9,7 +9,7 @@ export const books = [
     category: "Hindi poetry collection", description: "Lekh by Aazam (लेख) is a Hindi poetry collection by Master Aazam (Pasi Abhishek). Its poems explore love, heartbreak, betrayal, loneliness, social realities, injustice, spirituality, identity, rebellion, and philosophical thought, bringing personal emotions into conversation with the realities of human life.",
     lede: "Hindi poetry collection by Master Aazam (Pasi Abhishek). Published in 2025 · 108 pages · ISBN 9789357868938.",
     inLanguage: "hi", pageCount: 108, isbn: "9789357868938", publicationYear: 2025,
-    publicationDetails: "The paperback edition is 5 × 8 inches, with a black-and-white interior and perfect binding. The book is associated with the Aazamatic style.",
+    publicationDetails: "The paperback edition is 5 × 8 inches, with a black-and-white interior and perfect binding.",
     themes: "The collection moves through love and relationships, heartbreak and betrayal, loneliness, social realities and injustice, spirituality, philosophy, identity, self-reflection, rebellion, human behaviour, and existence.",
     featuredPoems: ["तुमने रावण बना दिया", "दास्ताँ-ए-मुफ़लिस", "तुझे इतिहास लिखना है"],
     featuredPoemRomanized: ["Tumne Ravan Bana Diya", "Dastaan-e-Muflis", "Tujhe Itihaas Likhna Hai"],

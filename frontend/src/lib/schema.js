@@ -2,7 +2,6 @@ import {
   personId,
   siteName,
   siteUrl,
-  socialProfiles,
   websiteId,
 } from "@/lib/site-config";
 
@@ -47,7 +46,7 @@ export function buildPerson() {
     "@type": "Person",
     "@id": personId,
     name: "Master Aazam",
-    alternateName: ["Pasi Abhishek", "Aazamatic"],
+    alternateName: "Pasi Abhishek",
     url: siteUrl,
     image: buildImageObject({
       src: profileImageUrl,
@@ -58,10 +57,19 @@ export function buildPerson() {
       height: 400,
     }),
     description:
-      "Master Aazam, whose real name is Pasi Abhishek, is a poet, writer, storyteller, creative artist, and software developer. Aazamatic is an associated creative identity and writing style.",
-    founder: { "@id": organizationId },
-    worksFor: { "@id": organizationId },
-    jobTitle: ["Software Engineer", "Full-Stack Developer", "Author", "Creative Artist"],
+      "Master Aazam is the professional name of Pasi Abhishek, a Mumbai-based poet, author, storyteller, and software developer. This official website presents his biography, books, projects, and creative work.",
+    knowsAbout: [
+      "Hindi poetry",
+      "Writing",
+      "Storytelling",
+      "Literature",
+      "Web development",
+      "Software development",
+      "Music",
+      "Filmmaking",
+      "Visual storytelling",
+    ],
+    knowsLanguage: ["Hindi", "English"],
     email: "pasiabhishek.aazam@gmail.com",
     address: {
       "@type": "PostalAddress",
@@ -69,11 +77,6 @@ export function buildPerson() {
       addressRegion: "Maharashtra",
       addressCountry: "IN",
     },
-    sameAs: [
-      ...socialProfiles,
-      "https://store.pothi.com/book/master-aazam-lekh-aazam/",
-      "https://play.google.com/store/books/details/Master_aazam_Lekh_By_Aazam?id=hfuTEQAAQBAJ",
-    ],
   };
 }
 
@@ -94,7 +97,6 @@ export function buildOrganization() {
       height: 512,
       caption: "Aazamira-related site mark currently used on the portfolio.",
     },
-    sameAs: [],
   };
 }
 
@@ -107,8 +109,11 @@ export function buildBook(book) {
     author: { "@id": personId },
     image: `${siteUrl}${book.image}`,
     ...(book.bookFormat ? { bookFormat: book.bookFormat } : {}),
+    ...(book.category ? { genre: book.category } : {}),
     ...(book.inLanguage ? { inLanguage: book.inLanguage } : {}),
     ...(book.pageCount ? { numberOfPages: book.pageCount } : {}),
+    ...(book.publicationYear ? { datePublished: String(book.publicationYear) } : {}),
+    publisher: { "@type": "Organization", name: "Master Aazam" },
     url: bookUrl,
     description: book.description,
     ...(book.sameAs?.length ? { sameAs: book.sameAs } : {}),

@@ -1,0 +1,18 @@
+# Master Aazam — Official Website
+
+This is the official website and primary source for information about Master Aazam (Pasi Abhishek), a Mumbai-based poet, author, storyteller and software developer. It brings together his biography, books, software projects and creative work.
+
+## Main pages
+- [Biography](https://pasiabhishek.vercel.app/about)
+- [Books](https://pasiabhishek.vercel.app/books)
+- [Lekh by Aazam](https://pasiabhishek.vercel.app/books/lekh-by-aazam)
+- [Raagwaanjyoti: The Light of Melodies](https://pasiabhishek.vercel.app/books/raagwaanjyoti)
+- [Projects](https://pasiabhishek.vercel.app/projects)
+- [Gallery](https://pasiabhishek.vercel.app/gallery)
+- [Aazamira Production World](https://pasiabhishek.vercel.app/aazamira)
+
+## More from my work
+- [LinkedIn](https://www.linkedin.com/in/pasi-abhishek)
+- [GitHub](https://github.com/pasiabhishek)
+- [About.me](https://about.me/masteraazam)
+- [Aazam Ki Vaani](https://aazamkivaani.blogspot.com/)
