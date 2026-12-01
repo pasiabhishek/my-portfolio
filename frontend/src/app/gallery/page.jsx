@@ -87,7 +87,7 @@ export default function GalleryPage() {
       <SiteNavbar />
       <div className="mx-auto max-w-6xl px-6 sm:px-10">
         <ScrollReveal>
-          <header className="py-16 sm:py-24">
+          <header className="pt-24 pb-16 sm:pt-28 sm:pb-24">
             <p className="mb-6 text-[0.68rem] font-semibold tracking-[0.2em] text-neutral-500 uppercase">Pasi Abhishek · Master Aazam</p>
             <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
               <h1 className="font-serif text-6xl leading-[0.95] font-normal tracking-[-0.045em] sm:text-8xl">The gallery.</h1>

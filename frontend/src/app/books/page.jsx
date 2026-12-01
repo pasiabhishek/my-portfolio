@@ -52,7 +52,7 @@ export default function BooksPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(booksStructuredData).replace(/</g, "\\u003c") }} />
       <div className="mx-auto max-w-6xl px-6 sm:px-10">
         <ScrollReveal>
-          <header className="py-16 sm:py-24">
+          <header className="pt-24 pb-16 sm:pt-28 sm:pb-24">
             <p className="mb-6 text-[0.68rem] font-semibold tracking-[0.2em] text-neutral-500 uppercase">Writing · Poetry · Storytelling</p>
             <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
               <h1 className="font-serif text-6xl leading-[0.95] font-normal tracking-[-0.045em] sm:text-8xl">The books.</h1>
@@ -60,17 +60,17 @@ export default function BooksPage() {
             </div>
           </header>
         </ScrollReveal>
-        <section aria-label="Books by Pasi Abhishek" className="grid gap-8 border-t border-black/15 py-10 sm:grid-cols-2 sm:gap-12 sm:py-14">
+        <section aria-label="Books by Pasi Abhishek" className="grid gap-8 border-t border-black/15 py-10 lg:grid-cols-2 lg:gap-12 lg:py-14">
           {books.map((book, index) => (
             <ScrollReveal key={book.slug} delay={index * 0.04}>
-              <article className="grid gap-6 sm:grid-cols-[minmax(120px,0.65fr)_1fr] sm:items-center">
+              <article className="grid min-w-0 gap-6 md:grid-cols-[minmax(120px,0.65fr)_1fr] md:items-center">
                 <figure className="mx-auto w-full max-w-56">
                   <Link href={book.url} aria-label={`Read about ${book.name}`}>
                     <Image src={book.image} alt={book.imageAlt} width={book.width} height={book.height} preload={index === 0} loading={index === 0 ? undefined : "lazy"} sizes="(max-width: 640px) 55vw, 180px" className="h-auto w-full border border-black/10 shadow-[10px_16px_30px_rgb(0_0_0_/_14%)]" />
                   </Link>
                   <figcaption className="mt-2 text-xs leading-5 text-neutral-600">{book.caption}</figcaption>
                 </figure>
-                <div>
+                <div className="min-w-0">
                   <p className="text-[0.68rem] font-semibold tracking-[0.16em] text-neutral-500 uppercase">{book.category}</p>
                   <h2 className="mt-4 font-serif text-3xl leading-tight tracking-[-0.035em] sm:text-4xl"><Link href={book.url} className="hover:underline">{book.name}</Link></h2>
                   <p className="mt-5 leading-7 text-neutral-600">{book.description}</p>

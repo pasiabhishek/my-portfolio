@@ -30,7 +30,7 @@ export default function AazamiraPage() {
     <main id="main-content" tabIndex="-1" className="min-h-screen bg-neutral-100 text-neutral-950">
       <SiteNavbar />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
-      <article className="mx-auto max-w-5xl px-6 py-16 sm:px-10 sm:py-24">
+      <article className="mx-auto max-w-5xl px-6 pt-24 pb-16 sm:px-10 sm:pt-28 sm:pb-24">
         <p className="text-xs font-semibold tracking-[0.18em] text-neutral-500 uppercase">A creative platform</p>
         <h1 className="mt-5 font-serif text-5xl sm:text-7xl">Aazamira Production World</h1>
         <p className="mt-5 text-xl text-neutral-600">Aazamira</p>

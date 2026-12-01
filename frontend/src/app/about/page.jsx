@@ -91,9 +91,9 @@ function ExternalLinks({ links }) {
 export default function AboutPage() {
   return <>
     <ScrollProgress /><SiteNavbar />
-    <main id="main-content" tabIndex="-1" className="min-h-screen w-full min-w-0 bg-neutral-100 bg-[image:radial-gradient(rgb(0_0_0_/_3%)_0.55px,transparent_0.75px),linear-gradient(135deg,rgb(255_255_255_/_70%),transparent_46%,rgb(0_0_0_/_2%))] bg-[length:8px_8px,100%_100%] text-neutral-950 [color-scheme:light]">
+    <main id="main-content" tabIndex="-1" className="min-h-screen min-w-0 bg-neutral-100 bg-[image:radial-gradient(rgb(0_0_0_/_3%)_0.55px,transparent_0.75px),linear-gradient(135deg,rgb(255_255_255_/_70%),transparent_46%,rgb(0_0_0_/_2%))] bg-[length:8px_8px,100%_100%] text-neutral-950 [color-scheme:light]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutStructuredData).replace(/</g, "\\u003c") }} />
-      <article className="mx-auto w-full min-w-0 max-w-6xl px-6 sm:px-10">
+      <article className="mx-auto min-w-0 max-w-6xl px-6 sm:px-10">
         {/* Existing introduction/hero composition retained; copy is clarified against the supplied facts. */}
         <ScrollReveal><section aria-labelledby="about-title" className="grid min-w-0 gap-12 pt-24 pb-16 sm:pt-28 sm:pb-24 md:grid-cols-[minmax(0,1.15fr)_minmax(250px,0.65fr)] md:items-center md:gap-16">
           <div className="min-w-0"><p className="mb-6 text-[0.68rem] font-semibold tracking-[0.2em] text-neutral-500 uppercase">A little about the person behind the work</p>

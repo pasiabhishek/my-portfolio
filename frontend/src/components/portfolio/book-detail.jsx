@@ -57,9 +57,9 @@ export function BookDetail({ book }) {
   return <main id="main-content" tabIndex="-1" className="min-h-screen bg-neutral-100 text-neutral-950">
     <ScrollProgress /><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(graph).replace(/</g, "\\u003c") }} />
     <SiteNavbar />
-    <article className="mx-auto max-w-6xl px-6 py-12 sm:px-10 sm:py-20">
+    <article className="mx-auto max-w-6xl px-6 pt-24 pb-12 sm:px-10 sm:pt-28 sm:pb-20">
       <nav aria-label="Breadcrumb" className="mb-8 text-sm text-neutral-500"><Link href="/books" className="underline underline-offset-4">Books</Link><span aria-hidden="true"> / </span>{book.name}</nav>
-      <header className="border-b border-black/15 pb-8"><p className="text-xs font-semibold uppercase tracking-[0.18em] text-neutral-500">Literary archive · {book.category}</p><h1 className="mt-4 max-w-4xl font-serif text-5xl leading-tight tracking-[-0.04em] sm:text-7xl">{book.name}</h1><p className="mt-4 text-lg text-neutral-600">By <Link className="underline underline-offset-4" href="/about">Master Aazam (Pasi Abhishek)</Link></p><p className="mt-4 max-w-3xl leading-7 text-neutral-700">{book.lede}</p></header>
+      <header className="min-w-0 border-b border-black/15 pb-8"><p className="text-xs font-semibold uppercase tracking-[0.18em] text-neutral-500">Literary archive · {book.category}</p><h1 className="mt-4 max-w-4xl break-words font-serif text-5xl leading-tight tracking-[-0.04em] sm:text-7xl">{book.name}</h1><p className="mt-4 text-lg text-neutral-600">By <Link className="underline underline-offset-4" href="/about">Master Aazam (Pasi Abhishek)</Link></p><p className="mt-4 max-w-3xl leading-7 text-neutral-700">{book.lede}</p></header>
       <div className="grid gap-12 py-10 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start">
         <div className="min-w-0">
           <section aria-labelledby="overview"><h2 id="overview" className="font-serif text-3xl">Overview</h2><p className="mt-4 max-w-3xl leading-8 text-neutral-700">{book.description}</p>{book.storySummary && <p className="mt-4 max-w-3xl leading-8 text-neutral-700">{book.storySummary}</p>}</section>

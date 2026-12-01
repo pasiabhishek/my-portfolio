@@ -6,7 +6,7 @@ export default function AboutSection() {
   return (
     <section id="about" className="about-section scroll-mt-12 py-24 sm:py-32">
       <SectionHeading eyebrow="About">
-        <div className="grid gap-10 md:grid-cols-[1.2fr_0.8fr] md:gap-20">
+        <div className="grid min-w-0 gap-10 xl:grid-cols-[1.2fr_0.8fr] xl:gap-20">
           <DepthSurface className="about-depth-surface">
             <div>
               <h2 className="max-w-2xl font-serif text-5xl leading-[1.08] font-normal tracking-[-0.045em] text-neutral-950 sm:text-7xl">

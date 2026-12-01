@@ -17,7 +17,7 @@ export default function LicenseAndUsagePage() {
   return (
     <main id="main-content" tabIndex="-1" className="min-h-screen bg-neutral-100 text-neutral-950">
       <SiteNavbar />
-      <article className="mx-auto max-w-3xl px-6 py-16 sm:px-10 sm:py-24">
+      <article className="mx-auto max-w-3xl px-6 pt-24 pb-16 sm:px-10 sm:pt-28 sm:pb-24">
         <h1 className="font-serif text-5xl sm:text-7xl">License and usage</h1>
         <p className="mt-8 leading-8 text-neutral-700">Images on this site are presented with credit to Pasi Abhishek. This page does not grant a blanket license to copy, publish, modify, or redistribute them. Please request written permission before reusing an image or other site material. Rights to material that belongs to someone else remain with its respective rights holder.</p>
         <p className="mt-5 leading-8 text-neutral-700">For permission requests, use the contact details available on the <Link className="underline underline-offset-4" href="/about">About page</Link>.</p>

@@ -94,15 +94,14 @@ export default function IntroSection() {
               <p className="mb-3 text-xs font-semibold uppercase tracking-[0.35em] text-[#d4d4d4] sm:text-sm">
                 Portfolio
               </p>
-              <h1 className="font-serif text-6xl leading-none font-normal tracking-[-0.035em] sm:text-8xl md:text-9xl">
+              <h1 className="max-w-full break-words font-serif text-[clamp(2.5rem,10.8vw,3.75rem)] leading-none font-normal tracking-[-0.035em] sm:text-8xl md:text-9xl">
                 Pasi Abhishek
               </h1>
-              <p className="mt-3 font-serif text-2xl text-white/80 sm:text-3xl">
+              <p className="mt-3 max-w-full text-balance font-serif text-[clamp(1.25rem,5vw,1.75rem)] text-white/80 sm:text-3xl">
                 also known as Master Aazam
               </p>
-              <p className="mt-5 text-sm text-white/75 sm:text-lg">
-                Software Engineer <span aria-hidden="true">|</span> Web Developer{" "}
-                <span aria-hidden="true">|</span> Creative Artist
+              <p className="mt-5 max-w-full text-balance text-xs text-white/75 sm:text-lg">
+                Software Engineer · Web Developer · Creative Artist
               </p>
             </DepthSurface>
           </div>

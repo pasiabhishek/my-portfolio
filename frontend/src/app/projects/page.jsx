@@ -94,7 +94,7 @@ export default function ProjectsPage() {
       />
       <div className="mx-auto max-w-6xl px-6 sm:px-10">
         <ScrollReveal>
-          <section aria-labelledby="projects-title" className="py-16 sm:py-24">
+          <section aria-labelledby="projects-title" className="pt-24 pb-16 sm:pt-28 sm:pb-24">
             <p className="mb-6 text-[0.68rem] font-semibold tracking-[0.2em] text-neutral-500 uppercase">
               Software · Ideas · Making
             </p>

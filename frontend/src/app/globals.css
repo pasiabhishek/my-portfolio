@@ -11,6 +11,10 @@ body {
   overflow-x: clip;
 }
 
+main#main-content {
+  min-width: 0;
+}
+
 html {
   scroll-padding-top: 5.5rem;
 }
