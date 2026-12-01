@@ -70,7 +70,7 @@ const aboutStructuredData = {
 };
 
 export const metadata = {
-  title: "About Master Aazam",
+  title: "About Pasi Abhishek (Master Aazam)",
   description: aboutDescription,
   alternates: {
     canonical: aboutUrl,

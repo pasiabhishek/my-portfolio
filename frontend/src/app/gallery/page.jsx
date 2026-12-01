@@ -168,7 +168,7 @@ const photos = [
 ];
 
 export const metadata = {
-  title: "Gallery | Pasi Abhishek",
+  title: "Pasi Abhishek Gallery | Photos, Events & Performances",
   description: galleryDescription,
   alternates: { canonical: galleryUrl },
   openGraph: {

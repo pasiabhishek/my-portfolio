@@ -49,9 +49,9 @@ const projectsStructuredData = {
 };
 
 export const metadata = {
-  title: "Projects",
+  title: "Projects by Pasi Abhishek (Master Aazam)",
   description:
-    "Explore selected software and creative projects by Pasi Abhishek, known as Master Aazam.",
+    "Explore Adda, ArtistHood, and selected software projects by Pasi Abhishek, a full-stack developer and creative technologist known as Master Aazam.",
   alternates: { canonical: projectsUrl },
   openGraph: {
     type: "website",

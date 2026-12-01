@@ -17,6 +17,25 @@ const websiteId = `${siteUrl}/#website`;
 const profilePageId = `${siteUrl}/#profile`;
 const profileImageUrl = new URL(profileImage.src, siteUrl).href;
 
+export const metadata = {
+  title: "Pasi Abhishek - Software Engineer, Author & Creative Artist",
+  description:
+    "Discover Pasi Abhishek (Master Aazam), a Mumbai-based software engineer and full-stack developer exploring coding, writing, poetry, and creative storytelling.",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    title: "Pasi Abhishek | Software Engineer, Author & Creative Artist",
+    description:
+      "Explore the work and portfolio of Pasi Abhishek, known as Master Aazam and Aazamira - software engineer, full-stack developer, author, poet, and creative artist.",
+  },
+  twitter: {
+    title: "Pasi Abhishek | Software Engineer, Author & Creative Artist",
+    description:
+      "Explore the work and portfolio of Pasi Abhishek, known as Master Aazam - software engineer, developer, author, poet, and creative artist.",
+  },
+};
+
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [

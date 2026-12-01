@@ -51,9 +51,9 @@ const booksStructuredData = {
 };
 
 export const metadata = {
-  title: "Books",
+  title: "Books by Pasi Abhishek (Master Aazam)",
   description:
-    "Explore poetry and literary works by Pasi Abhishek, known as Master Aazam.",
+    "Explore Lekh by Aazam and Raagwaanjyoti by Pasi Abhishek, a Mumbai-based writer and poet known creatively as Master Aazam.",
   alternates: { canonical: booksUrl },
   openGraph: {
     type: "website",

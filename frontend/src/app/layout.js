@@ -4,7 +4,7 @@ import { siteName, siteUrl } from "@/lib/site-config";
 import "./globals.css";
 import "lenis/dist/lenis.css";
 
-const siteTitle = "Pasi Abhishek (Master Aazam) | Official Portfolio";
+const siteTitle = "Pasi Abhishek | Official Portfolio of Master Aazam";
 const siteDescription =
   "Official portfolio of Pasi Abhishek, known as Master Aazam and Aazamira — a Mumbai-based software engineer, full-stack developer, author, and creative artist.";
 
