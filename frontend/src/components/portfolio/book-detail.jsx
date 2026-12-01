@@ -56,8 +56,12 @@ export function BookDetail({ book }) {
           <div>
             <h2 className="font-serif text-3xl">About this book</h2>
             <p className="mt-5 max-w-2xl text-lg leading-8 text-neutral-700">{book.description}</p>
+            {book.storySummary && <p className="mt-5 max-w-2xl leading-7 text-neutral-600">{book.storySummary}</p>}
+            {book.themes && <p className="mt-5 max-w-2xl leading-7 text-neutral-600">{book.themes}</p>}
+            {book.featuredPoems?.length > 0 && <div className="mt-6"><h3 className="font-semibold">Poems named in the publisher description</h3><ul className="mt-3 list-inside list-disc space-y-2 text-neutral-600">{book.featuredPoems.map((poem) => <li key={poem}>{poem}</li>)}</ul></div>}
+            {book.publicationDetails && <p className="mt-6 text-sm leading-6 text-neutral-500">{book.publicationDetails}</p>}
             <p className="mt-6 leading-7 text-neutral-600">Written by <Link className="underline underline-offset-4" href="/about">Pasi Abhishek, known as Master Aazam</Link>.</p>
-            {book.sameAs.length > 0 && <nav className="mt-8 flex flex-col items-start gap-3" aria-label="Book retailers">{book.sameAs.map((url) => <a key={url} className="underline underline-offset-4" href={url} rel="noopener noreferrer">View {url.includes("pothi.com") ? "Lekh on Pothi" : "Lekh on Google Play Books"}</a>)}</nav>}
+            {book.sameAs.length > 0 && <nav className="mt-8 flex flex-col items-start gap-3" aria-label="Book retailers">{book.sameAs.map((url) => <a key={url} className="underline underline-offset-4" href={url} rel="noopener noreferrer">View {book.name} on {url.includes("pothi.com") ? "Pothi" : "Google Play Books"}</a>)}</nav>}
             <Link className="mt-10 inline-block text-sm underline underline-offset-4" href="/books">Back to all books</Link>
           </div>
         </div>

@@ -108,6 +108,7 @@ export function buildBook(book) {
     image: `${siteUrl}${book.image}`,
     ...(book.bookFormat ? { bookFormat: book.bookFormat } : {}),
     ...(book.inLanguage ? { inLanguage: book.inLanguage } : {}),
+    ...(book.pageCount ? { numberOfPages: book.pageCount } : {}),
     url: bookUrl,
     description: book.description,
     ...(book.sameAs?.length ? { sameAs: book.sameAs } : {}),

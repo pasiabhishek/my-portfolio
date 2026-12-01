@@ -20,7 +20,7 @@ const projects = [
     category: "Creative discovery",
     title: "ArtistHood",
     excerpt:
-      "A creative discovery project with booking and social features. Development status and feature availability are not specified.",
+      "A full-stack artist booking platform concept for discovery, portfolios, and client connections. Its public GitHub README describes a MERN stack with React, Node.js, Express, and MongoDB.",
     author: "Pasi Abhishek",
     href: "https://github.com/pasiabhishek/ArtistHood",
   },
