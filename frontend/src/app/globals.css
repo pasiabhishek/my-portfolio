@@ -7,7 +7,6 @@
 }
 
 body {
-  width: 100%;
   overflow-x: clip;
 }
 
@@ -16,6 +15,7 @@ main#main-content {
 }
 
 html {
+  overflow-x: clip;
   scroll-padding-top: 5.5rem;
 }
 

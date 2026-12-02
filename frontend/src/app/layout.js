@@ -113,7 +113,7 @@ export default function RootLayout({ children }) {
       lang="en"
       className="h-full font-sans antialiased"
     >
-      <body className="min-h-full flex flex-col">
+      <body className="w-screen max-w-full min-h-full flex flex-col">
         <a className="skip-link" href="#main-content">
           Skip to content
         </a>
