@@ -7,7 +7,7 @@ import { buildImageObject, buildOrganization, buildPerson, buildWebsite } from "
 import { personId, siteName, siteUrl } from "@/lib/site-config";
 
 const galleryUrl = `${siteUrl}/gallery`;
-const galleryDescription = "Portraits, stage photographs, and community pictures featuring Pasi Abhishek, known as Master Aazam.";
+const galleryDescription = "Portraits, poetry performances, and community photographs featuring Pasi Abhishek (Master Aazam), the poet.";
 const galleryStructuredData = {
   "@context": "https://schema.org",
   "@graph": [
@@ -67,12 +67,17 @@ function GalleryFigure({ photo, priority = false }) {
 }
 
 const displayOrder = [
-  "stage-speaker-portrait", "live-speaking-event", "event-group-photo", "microphone-presentation",
-  "event-attendee-photo", "outdoor-portrait", "professional-headshot", "creative-event-speaker",
-  "live-event-host", "outdoor-professional-portrait", "public-speaking-stage", "interview-photo",
-  "stage-performance-01", "stage-performance-02", "stage-performance-03", "stage-performance-04",
-  "studio-speaking-photo", "with-creative-mentor", "black-and-white-portrait", "microphone-event-photo",
-  "live-speaking-portrait", "event-presentation-photo", "with-event-guest", "community-event-group-photo",
+  "master-aazam-birthday-celebration-portrait", "stage-speaker-portrait", "master-aazam-poetry-stage-portrait",
+  "outdoor-portrait", "master-aazam-village-community-workshop", "creative-event-speaker",
+  "master-aazam-birthday-cake-portrait", "live-speaking-event", "event-group-photo",
+  "master-aazam-poetry-open-hand", "professional-headshot", "master-aazam-with-rahul-ailani-actor",
+  "microphone-presentation", "event-attendee-photo", "master-aazam-rural-school-presentation",
+  "live-event-host", "master-aazam-poetry-microphone", "outdoor-professional-portrait",
+  "public-speaking-stage", "interview-photo", "stage-performance-01",
+  "master-aazam-poetry-stage-closeup", "stage-performance-02", "stage-performance-03",
+  "stage-performance-04", "studio-speaking-photo", "with-creative-mentor",
+  "black-and-white-portrait", "microphone-event-photo", "live-speaking-portrait",
+  "event-presentation-photo", "with-event-guest", "community-event-group-photo",
   "friends-group-photo", "monochrome-headshot",
 ];
 const orderedPhotos = [...galleryPhotos].sort((a, b) =>

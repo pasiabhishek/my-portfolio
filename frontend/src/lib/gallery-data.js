@@ -1,4 +1,6 @@
 const portraits = [
+  ["master-aazam-birthday-celebration-portrait.jpg", "Pasi Abhishek celebrates his birthday with a chocolate cake at a restaurant.", "Pasi Abhishek sits with a birthday cake beneath the lights of a shopping and entertainment venue.", "Pasi Abhishek poses in a dark shirt with a chocolate birthday cake in a brightly lit restaurant interior.", "portrait"],
+  ["master-aazam-birthday-cake-portrait.jpg", "Pasi Abhishek smiles beside a birthday cake in a restaurant.", "Pasi Abhishek celebrates at a table with a decorated cake and party lighting behind him.", "Pasi Abhishek sits beside a chocolate birthday cake in a warm restaurant setting.", "portrait"],
   ["pasi-abhishek-outdoor-portrait.jpeg", "Pasi Abhishek stands outdoors in a pale patterned shirt with his arms folded, with greenery behind him.", "Pasi Abhishek poses outdoors in a pale patterned shirt, with foliage and a softly blurred background behind him.", "Pasi Abhishek stands with folded arms in a pale patterned shirt against a leafy, softly blurred outdoor background.", "portrait"],
   ["pasi-abhishek-professional-headshot.jpeg", "Pasi Abhishek smiles at the camera in a blue jacket against a light background.", "A close headshot shows Pasi Abhishek smiling in a blue jacket against a softly lit light background.", "Pasi Abhishek looks toward the camera in a close headshot, wearing a blue jacket against a pale background.", "portrait"],
   ["pasi-abhishek-outdoor-professional-portrait.jpeg", "Pasi Abhishek stands beside a patterned outdoor railing in a pale shirt.", "Pasi Abhishek poses beside a patterned railing outdoors, with buildings and greenery in the distance.", "Pasi Abhishek stands by a geometric railing in a pale shirt, with an outdoor terrace visible behind him.", "portrait"],
@@ -7,6 +9,10 @@ const portraits = [
 ];
 
 const stage = [
+  ["master-aazam-poetry-stage-portrait.jpg", "Pasi Abhishek recites poetry with a handheld microphone on a dark stage.", "Poet Pasi Abhishek recites his poetry into a microphone on a blue-lit stage.", "Pasi Abhishek holds a microphone near his mouth while presenting poetry from a dark performance stage.", "stage"],
+  ["master-aazam-poetry-open-hand.jpg", "Pasi Abhishek recites poetry on stage and extends his open hand.", "Poet Pasi Abhishek gestures toward the audience while reciting poetry into a microphone.", "Pasi Abhishek stands on a dark stage, reciting poetry and extending one open hand toward the audience.", "stage"],
+  ["master-aazam-poetry-microphone.jpg", "Pasi Abhishek recites poetry closely into a microphone during a live performance.", "Pasi Abhishek looks downward while holding a handheld microphone during a live poetry performance.", "Pasi Abhishek performs poetry in a dark shirt beneath stage lighting, with a microphone held close to his mouth.", "stage"],
+  ["master-aazam-poetry-stage-closeup.jpg", "Pasi Abhishek recites poetry in a close stage portrait.", "Pasi Abhishek holds a microphone and gestures during an intimate live poetry recital.", "A close stage photograph shows poet Pasi Abhishek reciting poetry and raising a hand beneath blue lighting.", "stage"],
   ["pasi-abhishek-stage-speaker-portrait.jpeg", "Pasi Abhishek holds an open book and speaks at a microphone on a dimly lit stage.", "Pasi Abhishek stands at a microphone with an open book in hand, framed by dark wood paneling and a seated audience member.", "On a dim stage, Pasi Abhishek reads from an open book while speaking into a microphone.", "stage"],
   ["pasi-abhishek-live-speaking-event.jpeg", "Pasi Abhishek speaks while holding a book beside a circular wall feature.", "Pasi Abhishek addresses a seated audience, holding a book beside a large circular feature on the wall.", "Pasi Abhishek speaks to an audience with a book in hand in a wood-paneled room.", "stage"],
   ["pasi-abhishek-microphone-presentation.jpeg", "Pasi Abhishek gestures with one hand while speaking into a microphone on stage.", "Pasi Abhishek presents at a microphone, raising one hand in front of a patterned wall.", "A vertical photograph shows Pasi Abhishek speaking at a microphone and gesturing toward the audience.", "stage"],
@@ -24,6 +30,9 @@ const stage = [
 ];
 
 const community = [
+  ["master-aazam-village-community-workshop.jpg", "Pasi Abhishek presents an educational workshop to village children.", "Pasi Abhishek stands in a rural classroom and speaks to a group of seated children.", "Pasi Abhishek gives a community education presentation to village students in a simple classroom.", "community"],
+  ["master-aazam-rural-school-presentation.jpg", "Pasi Abhishek teaches students in a rural classroom and answers questions.", "Pasi Abhishek stands before village students while presenting to the seated class.", "Pasi Abhishek speaks to children in a rural school classroom beneath a row of learning charts.", "community"],
+  ["master-aazam-with-rahul-ailani-actor.jpg", "Pasi Abhishek poses with actor Rahul Ailani indoors.", "Pasi Abhishek and actor Rahul Ailani smile together for a selfie in a building corridor.", "Pasi Abhishek stands beside Rahul Ailani in glasses for a close indoor portrait.", "community"],
   ["pasi-abhishek-community-event-group-photo.jpeg", "Pasi Abhishek stands with a group of people in front of a colorful display.", "Pasi Abhishek stands in a line with a group of people in a room with patterned curtains and a colorful display.", "Pasi Abhishek joins a group portrait in front of a colorful display at an indoor gathering.", "community"],
   ["pasi-abhishek-event-attendee-photo.jpeg", "Pasi Abhishek poses beside another attendee in a patterned shirt indoors.", "Pasi Abhishek stands beside another person in a patterned shirt against a decorative indoor wall.", "Pasi Abhishek poses with another attendee in front of a patterned wall.", "community"],
   ["pasi-abhishek-event-group-photo.jpeg", "Pasi Abhishek stands with a small group gathered around a table indoors.", "Pasi Abhishek and several people pose behind a table in a dimly lit room.", "Pasi Abhishek stands with a group in a dark room, with a table in front of them.", "community"],
@@ -33,17 +42,37 @@ const community = [
   ["pasi-abhishek-with-event-guest.jpeg", "Pasi Abhishek poses beside a man wearing glasses in front of a patterned wall.", "Pasi Abhishek stands with a man wearing glasses in front of a gold-patterned wall.", "A portrait shows Pasi Abhishek beside another attendee against a decorative patterned backdrop.", "community"],
 ];
 
+const identity = "Pasi Abhishek (Master Aazam)";
+const withIdentity = (text) => text.includes("Pasi Abhishek")
+  ? text.replaceAll("Pasi Abhishek", identity)
+  : `${identity}: ${text}`;
+const dualNameFilename = (file) => {
+  if (file.startsWith("pasi-abhishek-master-aazam-")) return file;
+  if (file.startsWith("pasi-abhishek-")) return `pasi-abhishek-master-aazam-${file.slice("pasi-abhishek-".length)}`;
+  if (file.startsWith("master-aazam-")) return `pasi-abhishek-master-aazam-${file.slice("master-aazam-".length)}`;
+  return file;
+};
+
 const allPhotos = [...portraits, ...stage, ...community].map(([file, alt, caption, description, group]) => ({
-  src: `/images/gallery/${file}`,
-  alt,
-  caption,
-  description,
+  src: `/images/gallery/${dualNameFilename(file)}`,
+  alt: withIdentity(alt),
+  caption: withIdentity(caption),
+  description: withIdentity(description),
   group,
 }));
 
 export const galleryPhotos = allPhotos.map((photo) => {
   // Dimensions describe the actual source files and are filled from their image headers below.
   const dimensions = {
+    "master-aazam-birthday-celebration-portrait.jpg": [800, 800],
+    "master-aazam-birthday-cake-portrait.jpg": [720, 525],
+    "master-aazam-poetry-stage-portrait.jpg": [606, 303],
+    "master-aazam-poetry-open-hand.jpg": [574, 287],
+    "master-aazam-poetry-microphone.jpg": [592, 305],
+    "master-aazam-poetry-stage-closeup.jpg": [592, 305],
+    "master-aazam-village-community-workshop.jpg": [1068, 509],
+    "master-aazam-rural-school-presentation.jpg": [720, 315],
+    "master-aazam-with-rahul-ailani-actor.jpg": [660, 524],
     "pasi-abhishek-outdoor-portrait.jpeg": [1600, 1600],
     "pasi-abhishek-professional-headshot.jpeg": [800, 801],
     "pasi-abhishek-outdoor-professional-portrait.jpeg": [708, 877],
@@ -70,8 +99,11 @@ export const galleryPhotos = allPhotos.map((photo) => {
     "pasi-abhishek-interview-photo.jpeg": [1599, 714],
     "pasi-abhishek-with-creative-mentor.jpeg": [702, 426],
     "pasi-abhishek-with-event-guest.jpeg": [677, 509],
-  }[photo.src.split("/").at(-1)];
-  return { ...photo, width: dimensions[0], height: dimensions[1] };
+  };
+  const filename = photo.src.split("/").at(-1);
+  const dimensionsEntry = Object.entries(dimensions).find(([key]) => dualNameFilename(key) === filename);
+  const dimensionsForPhoto = dimensionsEntry?.[1];
+  return { ...photo, width: dimensionsForPhoto[0], height: dimensionsForPhoto[1] };
 });
 
 export const galleryGroups = [
