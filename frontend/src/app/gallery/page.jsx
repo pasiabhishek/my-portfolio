@@ -59,7 +59,7 @@ function GalleryFigure({ photo, priority = false }) {
         height={photo.height}
         preload={priority}
         loading={priority ? undefined : "lazy"}
-        sizes="(max-width: 640px) 46vw, (max-width: 1024px) 30vw, 360px"
+        sizes="(max-width: 640px) 46vw, (max-width: 1024px) 30vw, 280px"
         className="block h-auto w-full transition-transform duration-500 ease-out group-hover:scale-[1.015] motion-reduce:transform-none motion-reduce:transition-none"
       />
     </figure>
