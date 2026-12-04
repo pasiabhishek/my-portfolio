@@ -47,4 +47,26 @@ export const projects = [
     demoHref: "https://artist-hood.vercel.app/",
     technologies: ["React", "Node.js", "Express", "MongoDB", "Razorpay"],
   },
+  {
+    id: "asky",
+    category: "Voice-controlled desktop assistant",
+    title: "ASKY",
+    excerpt:
+      "A Python desktop assistant that uses voice commands to open websites, search Google and YouTube, read Wikipedia summaries, and announce the time with spoken responses.",
+    author: "Pasi Abhishek",
+    creators: ["Pasi Abhishek"],
+    href: "https://github.com/pasiabhishek/ASKY",
+    technologies: ["Python", "SpeechRecognition", "pyttsx3", "Wikipedia"],
+  },
+  {
+    id: "the-oceanic",
+    category: "Ocean-themed web experience",
+    title: "The Oceanic",
+    excerpt:
+      "An ocean-themed React website featuring animated page sections, a marine-life slider, and a support section. Built with Vite, GSAP, and Lenis.",
+    author: "Pasi Abhishek",
+    creators: ["Pasi Abhishek"],
+    href: "https://github.com/pasiabhishek/The-Ocen",
+    technologies: ["React", "Vite", "GSAP", "Lenis", "Swiper"],
+  },
 ];
