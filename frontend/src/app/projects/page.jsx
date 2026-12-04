@@ -4,27 +4,9 @@ import SiteNavbar from "@/components/portfolio/site-navbar";
 import Link from "next/link";
 import { buildOrganization, buildPerson, buildWebsite } from "@/lib/schema";
 import { personId, siteName, siteUrl, websiteId } from "@/lib/site-config";
+import { projects } from "@/lib/project-data";
 
 const projectsUrl = `${siteUrl}/projects`;
-const projects = [
-  {
-    id: "adda",
-    category: "Social platform",
-    title: "Adda",
-    excerpt:
-      "A creator-focused social platform project. Development status and feature availability are not specified.",
-    author: "Pasi Abhishek",
-  },
-  {
-    id: "artisthood",
-    category: "Creative discovery",
-    title: "ArtistHood",
-    excerpt:
-      "A full-stack artist booking platform concept for discovery, portfolios, and client connections. Its public GitHub README describes a MERN stack with React, Node.js, Express, and MongoDB.",
-    author: "Pasi Abhishek",
-    href: "https://github.com/pasiabhishek/ArtistHood",
-  },
-];
 
 const projectsStructuredData = {
   "@context": "https://schema.org",
@@ -48,8 +30,13 @@ const projectsStructuredData = {
             "@type": "SoftwareSourceCode",
             name: project.title,
             description: project.excerpt,
-            ...(project.href ? { codeRepository: project.href } : {}),
-            creator: { "@id": personId },
+            codeRepository: project.href,
+            url: project.demoHref,
+            creator: project.creators.map((creator) =>
+              creator === "Pasi Abhishek"
+                ? { "@id": personId }
+                : { "@type": "Person", name: creator },
+            ),
           },
         })),
       },
@@ -60,7 +47,7 @@ const projectsStructuredData = {
 export const metadata = {
   title: { absolute: "Projects by Pasi Abhishek (Master Aazam)" },
   description:
-    "Explore Adda, ArtistHood, and selected software projects by Pasi Abhishek, a full-stack developer and creative technologist known as Master Aazam.",
+    "Explore Omni-Mall, API Sutra, ArtistHood, and the Pasi Abhishek portfolio—software projects documented on GitHub.",
   alternates: { canonical: projectsUrl },
   openGraph: {
     type: "website",
@@ -69,14 +56,14 @@ export const metadata = {
     siteName,
     title: "Projects by Pasi Abhishek (Master Aazam)",
     description:
-      "Explore selected software and creative projects by Pasi Abhishek, known as Master Aazam.",
+      "Explore software projects by Pasi Abhishek, with details from GitHub repositories.",
   },
   twitter: {
     card: "summary_large_image",
     site: "@masteraazam",
     creator: "@masteraazam",
     title: "Projects by Pasi Abhishek (Master Aazam)",
-    description: "Explore selected software projects by Pasi Abhishek, known as Master Aazam.",
+    description: "Explore software projects by Pasi Abhishek, with details from GitHub repositories.",
     images: ["/twitter-image"],
   },
 };
@@ -106,9 +93,8 @@ export default function ProjectsPage() {
                 Selected work.
               </h1>
               <p className="max-w-md leading-7 text-neutral-600">
-                Software and creative projects by Pasi Abhishek, known as Master
-                Aazam, exploring creative communities, discovery, and digital
-                experiences.
+                Four software projects by Pasi Abhishek, with descriptions and
+                technology details summarized from their GitHub repositories.
               </p>
             </div>
           </section>
@@ -116,7 +102,7 @@ export default function ProjectsPage() {
 
         <ScrollReveal>
           <section
-            aria-label="Selected software projects"
+            aria-label="Software projects"
             className="border-t border-black/15 py-8 sm:py-12"
           >
             <CardsSection items={projects} />
