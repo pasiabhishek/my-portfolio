@@ -10,7 +10,27 @@ export const metadata = {
   title: { absolute: "License and Usage | Pasi Abhishek" },
   description,
   alternates: { canonical: pageUrl },
-  openGraph: { type: "website", url: pageUrl, siteName, title: "License and Usage", description },
+  openGraph: {
+    type: "website",
+    url: pageUrl,
+    siteName,
+    title: "License and Usage | Pasi Abhishek",
+    description,
+    images: [{
+      url: `${siteUrl}/opengraph-image`,
+      width: 1200,
+      height: 630,
+      alt: "Pasi Abhishek, known as Master Aazam",
+    }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    site: "@masteraazam",
+    creator: "@masteraazam",
+    title: "License and Usage | Pasi Abhishek",
+    description,
+    images: [`${siteUrl}/twitter-image`],
+  },
 };
 
 export default function LicenseAndUsagePage() {

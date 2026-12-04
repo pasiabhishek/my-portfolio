@@ -90,7 +90,7 @@ export default function ProjectsPage() {
                 id="projects-title"
                 className="font-serif text-6xl leading-[0.95] font-normal tracking-[-0.045em] sm:text-8xl"
               >
-                Selected work.
+                Software projects.
               </h1>
               <p className="max-w-md leading-7 text-neutral-600">
                 Four software projects by Pasi Abhishek, with descriptions and

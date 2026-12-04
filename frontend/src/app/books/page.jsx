@@ -35,12 +35,26 @@ const booksStructuredData = {
 
 export const metadata = {
   title: { absolute: "Books by Pasi Abhishek (Master Aazam)" },
-  description: "Explore Lekh by Aazam and Raagwaanjyoti: The Light of Melodies by Pasi Abhishek, known as Master Aazam.",
+  description: "Explore Hindi poetry and literary works by Pasi Abhishek, known as Master Aazam, including Lekh by Aazam and Raagwaanjyoti: The Light of Melodies.",
   alternates: { canonical: booksUrl },
   openGraph: {
     type: "website", locale: "en_IN", url: booksUrl, siteName,
     title: "Books by Pasi Abhishek (Master Aazam)",
     description: "Poetry and literary works by Pasi Abhishek, known as Master Aazam.",
+    images: books.map((book) => ({
+      url: `${siteUrl}${book.image}`,
+      width: book.width,
+      height: book.height,
+      alt: book.imageAlt,
+    })),
+  },
+  twitter: {
+    card: "summary_large_image",
+    site: "@masteraazam",
+    creator: "@masteraazam",
+    title: "Books by Pasi Abhishek (Master Aazam)",
+    description: "Explore Hindi poetry and literary works by Pasi Abhishek, known as Master Aazam.",
+    images: books.map((book) => `${siteUrl}${book.image}`),
   },
 };
 
@@ -55,7 +69,7 @@ export default function BooksPage() {
           <header className="pt-24 pb-16 sm:pt-28 sm:pb-24">
             <p className="mb-6 text-[0.68rem] font-semibold tracking-[0.2em] text-neutral-500 uppercase">Writing · Poetry · Storytelling</p>
             <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
-              <h1 className="font-serif text-6xl leading-[0.95] font-normal tracking-[-0.045em] sm:text-8xl">The books.</h1>
+              <h1 className="font-serif text-6xl leading-[0.95] font-normal tracking-[-0.045em] sm:text-8xl">Books by Master Aazam.</h1>
               <p className="max-w-md leading-7 text-neutral-600">Explore the literary works of Pasi Abhishek, known as Master Aazam.</p>
             </div>
           </header>

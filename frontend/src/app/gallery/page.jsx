@@ -46,6 +46,20 @@ export const metadata = {
     siteName,
     title: "Gallery | Pasi Abhishek (Master Aazam)",
     description: galleryDescription,
+    images: galleryPhotos.slice(0, 3).map((photo) => ({
+      url: `${siteUrl}${photo.src}`,
+      width: photo.width,
+      height: photo.height,
+      alt: photo.alt,
+    })),
+  },
+  twitter: {
+    card: "summary_large_image",
+    site: "@masteraazam",
+    creator: "@masteraazam",
+    title: "Gallery | Pasi Abhishek (Master Aazam)",
+    description: galleryDescription,
+    images: galleryPhotos.slice(0, 3).map((photo) => `${siteUrl}${photo.src}`),
   },
 };
 
@@ -95,7 +109,7 @@ export default function GalleryPage() {
           <header className="pt-24 pb-16 sm:pt-28 sm:pb-24">
             <p className="mb-6 text-[0.68rem] font-semibold tracking-[0.2em] text-neutral-500 uppercase">Pasi Abhishek · Master Aazam</p>
             <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
-              <h1 className="font-serif text-6xl leading-[0.95] font-normal tracking-[-0.045em] sm:text-8xl">The gallery.</h1>
+              <h1 className="font-serif text-6xl leading-[0.95] font-normal tracking-[-0.045em] sm:text-8xl">Pasi Abhishek in pictures.</h1>
               <p className="max-w-md leading-7 text-neutral-600">A collection of portraits, performances, conversations, and moments with the people who make creative spaces feel alive.</p>
             </div>
           </header>
