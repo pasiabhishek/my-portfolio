@@ -82,7 +82,7 @@ function GalleryFigure({ photo, priority = false }) {
 
 function shufflePhotos(photos) {
   // A fixed seed gives the gallery a mixed, repeatable order across server renders.
-  let seed = 246813579;
+  let seed = 193847261;
   const random = () => {
     seed = (seed * 1664525 + 1013904223) % 4294967296;
     return seed / 4294967296;
@@ -109,11 +109,15 @@ export default function GalleryPage() {
       <SiteNavbar />
       <div className="mx-auto max-w-6xl px-6 sm:px-10">
         <ScrollReveal>
-          <header className="pt-24 pb-16 sm:pt-28 sm:pb-24">
+          <header className="relative overflow-hidden border-b border-neutral-300/80 pt-24 pb-12 sm:pt-28 sm:pb-16">
+            <div aria-hidden="true" className="pointer-events-none absolute -top-20 right-0 h-64 w-64 rounded-full bg-amber-900/[0.035] blur-3xl sm:h-80 sm:w-80" />
             <p className="mb-6 text-[0.68rem] font-semibold tracking-[0.2em] text-neutral-500 uppercase">Pasi Abhishek · Master Aazam</p>
-            <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
-              <h1 className="font-serif text-6xl leading-[0.95] font-normal tracking-[-0.045em] sm:text-8xl">Pasi Abhishek in pictures.</h1>
-              <p className="max-w-md leading-7 text-neutral-600">A collection of portraits, performances, conversations, and moments with the people who make creative spaces feel alive.</p>
+            <div className="relative flex flex-col justify-between gap-8 sm:flex-row sm:items-end">
+              <h1 className="max-w-3xl font-serif text-6xl leading-[0.93] font-normal tracking-[-0.05em] sm:text-8xl">A life in <span className="text-neutral-400 italic">frames.</span></h1>
+              <div className="max-w-sm pb-1">
+                <p className="leading-7 text-neutral-600">Portraits, performances, and the people and places that make every story worth telling.</p>
+                <p className="mt-4 text-[0.68rem] font-semibold tracking-[0.17em] text-neutral-500 uppercase">{galleryPhotos.length} photographs <span aria-hidden="true">·</span> collected moments</p>
+              </div>
             </div>
           </header>
         </ScrollReveal>
