@@ -65,7 +65,7 @@ export const metadata = {
 
 function GalleryFigure({ photo, priority = false }) {
   return (
-    <figure className="group mb-4 break-inside-avoid overflow-hidden rounded-sm border border-black/10 bg-white shadow-sm transition-shadow duration-300 hover:shadow-md sm:mb-5">
+    <figure className="group relative mb-4 break-inside-avoid overflow-hidden rounded-lg border border-black/10 bg-white shadow-[0_8px_28px_-18px_rgba(0,0,0,0.35)] transition duration-500 hover:-translate-y-1 hover:shadow-[0_20px_42px_-18px_rgba(0,0,0,0.32)] sm:mb-5">
       <Image
         src={photo.src}
         alt={photo.alt}
@@ -74,32 +74,32 @@ function GalleryFigure({ photo, priority = false }) {
         preload={priority}
         loading={priority ? undefined : "lazy"}
         sizes="(max-width: 640px) 46vw, (max-width: 1024px) 30vw, 280px"
-        className="block h-auto w-full transition-transform duration-500 ease-out group-hover:scale-[1.015] motion-reduce:transform-none motion-reduce:transition-none"
+        className="block h-auto w-full transition-transform duration-700 ease-out group-hover:scale-[1.035] motion-reduce:transform-none motion-reduce:transition-none"
       />
     </figure>
   );
 }
 
-const displayOrder = [
-  "devfest-mumbai-selfie", "devfest-mumbai-event-portrait", "event-group-selfie",
-  "live-speaking-microphone-closeup", "live-speaking-microphone-portrait", "live-speaking-open-hand-gesture",
-  "live-speaking-arm-gesture", "live-speaking-stage-portrait",
-  "master-aazam-birthday-celebration-portrait", "stage-speaker-portrait", "master-aazam-poetry-stage-portrait",
-  "outdoor-portrait", "master-aazam-village-community-workshop", "creative-event-speaker",
-  "master-aazam-birthday-cake-portrait", "live-speaking-event", "event-group-photo",
-  "master-aazam-poetry-open-hand", "professional-headshot", "master-aazam-with-rahul-ailani-actor",
-  "microphone-presentation", "event-attendee-photo", "master-aazam-rural-school-presentation",
-  "live-event-host", "master-aazam-poetry-microphone", "outdoor-professional-portrait",
-  "public-speaking-stage", "interview-photo", "stage-performance-01",
-  "master-aazam-poetry-stage-closeup", "stage-performance-02", "stage-performance-03",
-  "stage-performance-04", "studio-speaking-photo", "with-creative-mentor",
-  "black-and-white-portrait", "microphone-event-photo", "live-speaking-portrait",
-  "event-presentation-photo", "with-event-guest", "community-event-group-photo",
-  "friends-group-photo", "monochrome-headshot",
-];
-const orderedPhotos = [...galleryPhotos].sort((a, b) =>
-  displayOrder.findIndex((name) => a.src.includes(name)) - displayOrder.findIndex((name) => b.src.includes(name)),
-);
+function shufflePhotos(photos) {
+  // A fixed seed gives the gallery a mixed, repeatable order across server renders.
+  let seed = 246813579;
+  const random = () => {
+    seed = (seed * 1664525 + 1013904223) % 4294967296;
+    return seed / 4294967296;
+  };
+  const shuffled = [...photos];
+  for (let index = shuffled.length - 1; index > 0; index -= 1) {
+    const swapIndex = Math.floor(random() * (index + 1));
+    [shuffled[index], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[index]];
+  }
+  return shuffled;
+}
+
+const shuffledPhotos = shufflePhotos(galleryPhotos);
+const referencePhotoIndex = shuffledPhotos.findIndex((photo) => photo.src.endsWith("pasi-abhishek-master-aazam-outdoor-portrait.jpeg"));
+if (referencePhotoIndex > 1) {
+  [shuffledPhotos[1], shuffledPhotos[referencePhotoIndex]] = [shuffledPhotos[referencePhotoIndex], shuffledPhotos[1]];
+}
 
 export default function GalleryPage() {
   return (
@@ -117,8 +117,8 @@ export default function GalleryPage() {
             </div>
           </header>
         </ScrollReveal>
-        <section aria-label="Photo gallery" className="columns-2 gap-4 pb-16 sm:gap-5 sm:pb-24 md:columns-3 lg:columns-4">
-          {orderedPhotos.map((photo, index) => <ScrollReveal key={photo.src} delay={(index % 4) * 0.035} className="mb-4 break-inside-avoid sm:mb-5"><GalleryFigure photo={photo} priority={index === 0} /></ScrollReveal>)}
+        <section aria-label="Photo gallery" className="columns-2 gap-3 pb-16 sm:columns-3 sm:gap-5 sm:pb-24 lg:columns-4">
+          {shuffledPhotos.map((photo, index) => <ScrollReveal key={photo.src} delay={(index % 4) * 0.035} className="mb-3 break-inside-avoid sm:mb-5"><GalleryFigure photo={photo} priority={index === 0} /></ScrollReveal>)}
         </section>
       </div>
       <SiteFooter />
