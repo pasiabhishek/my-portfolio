@@ -81,6 +81,9 @@ function GalleryFigure({ photo, priority = false }) {
 }
 
 const displayOrder = [
+  "devfest-mumbai-selfie", "devfest-mumbai-event-portrait", "event-group-selfie",
+  "live-speaking-microphone-closeup", "live-speaking-microphone-portrait", "live-speaking-open-hand-gesture",
+  "live-speaking-arm-gesture", "live-speaking-stage-portrait",
   "master-aazam-birthday-celebration-portrait", "stage-speaker-portrait", "master-aazam-poetry-stage-portrait",
   "outdoor-portrait", "master-aazam-village-community-workshop", "creative-event-speaker",
   "master-aazam-birthday-cake-portrait", "live-speaking-event", "event-group-photo",

@@ -9,6 +9,11 @@ const portraits = [
 ];
 
 const stage = [
+  ["pasi-abhishek-master-aazam-live-speaking-microphone-closeup.jpeg", "Pasi Abhishek speaks into a microphone on a dark stage.", "Pasi Abhishek holds a handheld microphone during a live speaking event.", "A close stage photograph shows Pasi Abhishek speaking into a microphone against a dark curtain.", "stage"],
+  ["pasi-abhishek-master-aazam-live-speaking-microphone-portrait.jpeg", "Pasi Abhishek speaks into a microphone in front of dark curtains.", "Pasi Abhishek holds a microphone and speaks on a dark stage.", "Pasi Abhishek stands before dark curtains, holding a microphone near his face.", "stage"],
+  ["pasi-abhishek-master-aazam-live-speaking-open-hand-gesture.jpeg", "Pasi Abhishek speaks into a microphone and gestures with an open hand.", "Pasi Abhishek addresses an audience with an open-hand gesture during a live speaking event.", "A stage photograph shows Pasi Abhishek speaking into a microphone and extending one open hand.", "stage"],
+  ["pasi-abhishek-master-aazam-live-speaking-arm-gesture.jpeg", "Pasi Abhishek speaks into a microphone while gesturing across the stage.", "Pasi Abhishek extends one arm while speaking at a live event.", "Pasi Abhishek speaks into a microphone and gestures with an outstretched arm against a dark curtain.", "stage"],
+  ["pasi-abhishek-master-aazam-live-speaking-stage-portrait.jpeg", "Pasi Abhishek holds a microphone during a live speaking event.", "Pasi Abhishek speaks into a handheld microphone on a dark stage.", "A stage portrait shows Pasi Abhishek holding a microphone against a dark curtain.", "stage"],
   ["master-aazam-poetry-stage-portrait.jpg", "Pasi Abhishek recites poetry with a handheld microphone on a dark stage.", "Poet Pasi Abhishek recites his poetry into a microphone on a blue-lit stage.", "Pasi Abhishek holds a microphone near his mouth while presenting poetry from a dark performance stage.", "stage"],
   ["master-aazam-poetry-open-hand.jpg", "Pasi Abhishek recites poetry on stage and extends his open hand.", "Poet Pasi Abhishek gestures toward the audience while reciting poetry into a microphone.", "Pasi Abhishek stands on a dark stage, reciting poetry and extending one open hand toward the audience.", "stage"],
   ["master-aazam-poetry-microphone.jpg", "Pasi Abhishek recites poetry closely into a microphone during a live performance.", "Pasi Abhishek looks downward while holding a handheld microphone during a live poetry performance.", "Pasi Abhishek performs poetry in a dark shirt beneath stage lighting, with a microphone held close to his mouth.", "stage"],
@@ -30,6 +35,9 @@ const stage = [
 ];
 
 const community = [
+  ["pasi-abhishek-master-aazam-event-group-selfie.jpeg", "Pasi Abhishek poses with a group at an indoor event.", "Pasi Abhishek takes a group selfie with four other people at an indoor gathering.", "A group selfie shows Pasi Abhishek with four people in a brightly lit event venue.", "community"],
+  ["pasi-abhishek-master-aazam-devfest-mumbai-selfie.jpeg", "Pasi Abhishek takes a selfie at DevFest Mumbai.", "Pasi Abhishek poses in front of a DevFest Mumbai event display.", "A portrait selfie of Pasi Abhishek in front of a DevFest Mumbai display.", "community"],
+  ["pasi-abhishek-master-aazam-devfest-mumbai-event-portrait.jpeg", "Pasi Abhishek stands in front of the DevFest Mumbai event display.", "Pasi Abhishek poses at DevFest Mumbai with the event display behind him.", "A full-length event photograph shows Pasi Abhishek standing in front of a DevFest Mumbai display.", "community"],
   ["master-aazam-village-community-workshop.jpg", "Pasi Abhishek presents an educational workshop to village children.", "Pasi Abhishek stands in a rural classroom and speaks to a group of seated children.", "Pasi Abhishek gives a community education presentation to village students in a simple classroom.", "community"],
   ["master-aazam-rural-school-presentation.jpg", "Pasi Abhishek teaches students in a rural classroom and answers questions.", "Pasi Abhishek stands before village students while presenting to the seated class.", "Pasi Abhishek speaks to children in a rural school classroom beneath a row of learning charts.", "community"],
   ["master-aazam-with-rahul-ailani-actor.jpg", "Pasi Abhishek poses with actor Rahul Ailani indoors.", "Pasi Abhishek and actor Rahul Ailani smile together for a selfie in a building corridor.", "Pasi Abhishek stands beside Rahul Ailani in glasses for a close indoor portrait.", "community"],
@@ -64,6 +72,14 @@ const allPhotos = [...portraits, ...stage, ...community].map(([file, alt, captio
 export const galleryPhotos = allPhotos.map((photo) => {
   // Dimensions describe the actual source files and are filled from their image headers below.
   const dimensions = {
+    "pasi-abhishek-master-aazam-event-group-selfie.jpeg": [1024, 768],
+    "pasi-abhishek-master-aazam-devfest-mumbai-selfie.jpeg": [1600, 1200],
+    "pasi-abhishek-master-aazam-devfest-mumbai-event-portrait.jpeg": [800, 378],
+    "pasi-abhishek-master-aazam-live-speaking-microphone-closeup.jpeg": [586, 293],
+    "pasi-abhishek-master-aazam-live-speaking-microphone-portrait.jpeg": [604, 302],
+    "pasi-abhishek-master-aazam-live-speaking-open-hand-gesture.jpeg": [574, 287],
+    "pasi-abhishek-master-aazam-live-speaking-arm-gesture.jpeg": [578, 289],
+    "pasi-abhishek-master-aazam-live-speaking-stage-portrait.jpeg": [606, 303],
     "master-aazam-birthday-celebration-portrait.jpg": [800, 800],
     "master-aazam-birthday-cake-portrait.jpg": [720, 525],
     "master-aazam-poetry-stage-portrait.jpg": [606, 303],
